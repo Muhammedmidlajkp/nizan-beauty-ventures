@@ -25,3 +25,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# OS / local
+.DS_Store
+
+# UX audit artefacts (screenshots are large; report + lighthouse JSON are kept)
+.ux/screenshots/
+.ux/lighthouse/*/*.html

@@ -31,6 +31,12 @@ export function Reveal({
   )
 }
 
+/**
+ * Masked line-by-line reveal.
+ * - `onMount` (above the fold, e.g. the hero h1): a CSS animation, so the text animates from first paint
+ *   and never waits for hydration; `prefers-reduced-motion` turns it off in globals.css.
+ * - otherwise: revealed on scroll with framer-motion, skipped entirely for reduced-motion users.
+ */
 export function RevealLines({
   lines,
   as: Tag = 'h2',
@@ -46,21 +52,27 @@ export function RevealLines({
   onMount?: boolean
   id?: string
 }) {
+  const reduce = useReducedMotion()
   return (
     <Tag id={id} className={className}>
       {lines.map((line, i) => (
         // The mask is taller than the line box so descenders (y, g, p) are never clipped
         <span key={i} className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
-          <m.span
-            className="block"
-            initial={{ y: '115%' }}
-            {...(onMount
-              ? { animate: { y: '0%' } }
-              : { whileInView: { y: '0%' }, viewport: { once: true, margin: '-10% 0px' } })}
-            transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.1 }}
-          >
-            {line}{' '}
-          </m.span>
+          {onMount ? (
+            <span className="block animate-line-up" style={{ animationDelay: `${delay + i * 0.1}s` }}>
+              {line}{' '}
+            </span>
+          ) : (
+            <m.span
+              className="block"
+              initial={reduce ? false : { y: '115%' }}
+              whileInView={{ y: '0%' }}
+              viewport={{ once: true, margin: '-10% 0px' }}
+              transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.1 }}
+            >
+              {line}{' '}
+            </m.span>
+          )}
         </span>
       ))}
     </Tag>

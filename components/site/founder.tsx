@@ -8,13 +8,13 @@ export function Founder() {
     <section
       id="founder"
       aria-labelledby="founder-heading"
-      className="bg-maroon py-24 text-ivory md:py-32 lg:py-40 [--eyebrow:var(--color-gold-light)]"
+      className="section-y scroll-mt-(--header-h) bg-maroon text-ivory [--eyebrow:var(--color-gold-light)]"
     >
-      <div className="shell grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+      <div className="shell grid items-center gap-14 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:gap-8">
         <div className="lg:col-span-5">
           <ImageReveal className="aspect-[4/5] w-full bg-ink/20">
             <Parallax amount={6}>
-              <Image src={founder.image.src} alt={founder.image.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <Image src={founder.image.src} alt={founder.image.alt} fill sizes="(min-width: 1280px) 560px, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </Parallax>
           </ImageReveal>
         </div>

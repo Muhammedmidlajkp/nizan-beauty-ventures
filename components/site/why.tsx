@@ -1,21 +1,12 @@
 import { why } from '@/lib/content'
-import { Reveal, RevealLines } from './motion'
+import { Reveal } from './motion'
+import { Section, SectionHeading } from './section'
 
 export function Why() {
   return (
-    <section aria-labelledby="why-heading" className="py-24 md:py-32 lg:py-40">
+    <Section labelledBy="why-heading">
       <div className="shell">
-        <Reveal>
-          <p className="eyebrow">{why.eyebrow}</p>
-        </Reveal>
-        <h2 id="why-heading" className="sr-only">
-          {why.heading.join(' ')}
-        </h2>
-        <RevealLines
-          as="p"
-          lines={why.heading}
-          className="mt-6 max-w-4xl font-serif text-[clamp(2.75rem,6vw,5.75rem)] font-light leading-[0.95] tracking-[-0.02em]"
-        />
+        <SectionHeading id="why-heading" eyebrow={why.eyebrow} lines={why.heading} className="max-w-4xl" />
 
         <ol className="mt-16 grid border-t border-border md:mt-24 md:grid-cols-5">
           {why.items.map((item, i) => (
@@ -48,6 +39,6 @@ export function Why() {
           </ul>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

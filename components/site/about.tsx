@@ -1,23 +1,14 @@
 import { about } from '@/lib/content'
-import { Reveal, RevealLines } from './motion'
+import { Reveal } from './motion'
+import { Section, SectionHeading } from './section'
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="py-24 md:py-32 lg:py-40">
+    <Section id="about" labelledBy="about-heading">
       <div className="shell">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-12 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:gap-8">
           <div className="lg:col-span-5">
-            <Reveal>
-              <p className="eyebrow">{about.eyebrow}</p>
-            </Reveal>
-            <h2 id="about-heading" className="sr-only">
-              {about.heading.join(' ')}
-            </h2>
-            <RevealLines
-              as="p"
-              lines={about.heading}
-              className="mt-6 font-serif text-[clamp(2.75rem,6vw,5.75rem)] font-light leading-[0.95] tracking-[-0.02em]"
-            />
+            <SectionHeading id="about-heading" eyebrow={about.eyebrow} lines={about.heading} />
           </div>
           <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7 lg:pt-14">
             {about.body.map((p, i) => (
@@ -52,6 +43,6 @@ export function About() {
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   )
 }

@@ -1,13 +1,21 @@
 // All site copy and links live here so the team can edit them in one place.
 
+// `href` is optional: a link without a destination is not rendered (no dead `#` links).
 export type Link = { label: string; href: string }
+export type OptionalLink = { label: string; href?: string }
+
+export const hasHref = <T extends { href?: string }>(l: T): l is T & { href: string } =>
+  Boolean(l.href && l.href !== '#')
 
 export const site = {
   name: 'Nizan Beauty Ventures',
   shortName: 'NBV Global',
-  title: 'Nizan Beauty Ventures | Bridal Makeup, Fashion & Tech Brands, Kerala',
+  // NEEDS OWNER APPROVAL: shortened to fit search limits (title <= 60, description <= 155 chars).
+  title: 'Nizan Beauty Ventures | Bridal Makeup & Fashion, Kerala',
   description:
-    'Nizan Beauty Ventures, founded by celebrity bridal artist Feeniya Nizan, is home to Nizan Makeovers, Team N Makeovers, Tharini sarees, Zivani The Couture, Nizan Tech and the Wedeazy AI wedding planner.',
+    "Luxury bridal makeup, sarees, Indo-Western fashion and wedding tech from Feeniya Nizan's Calicut studio. Book a consultation or chat on WhatsApp.",
+  founderName: 'Feeniya Nizan',
+  locale: 'en_IN',
   keywords: [
     'bridal makeup artist Kerala',
     'luxury bridal makeup Calicut',
@@ -26,7 +34,36 @@ export const site = {
     'web and app development Calicut',
   ],
   bookingUrl: 'https://teamnmakeovers.com/book',
-  whatsappUrl: 'https://wa.me/919645424281',
+  whatsappNumber: '919645424281',
+  // NEEDS OWNER APPROVAL: wording of the pre-filled WhatsApp message.
+  whatsappMessage: 'Hello Nizan Beauty Ventures, I would like to enquire about a bridal consultation.',
+  whatsappUrl: `https://wa.me/919645424281?text=${encodeURIComponent(
+    'Hello Nizan Beauty Ventures, I would like to enquire about a bridal consultation.',
+  )}`,
+}
+
+export const ui = {
+  skipLink: 'Skip to content',
+  homeLabel: 'Nizan Beauty Ventures, back to top',
+  primaryNavLabel: 'Primary',
+  mobileNavLabel: 'Mobile',
+  menuOpen: 'Open menu',
+  menuClose: 'Close menu',
+  menuDialogLabel: 'Menu',
+  newTab: '(opens in a new tab)',
+  scroll: 'Scroll',
+  hoursLabel: 'Hours',
+  marqueePause: 'Pause brand names animation',
+  marqueePlay: 'Play brand names animation',
+  marqueeLabel: 'Our brands',
+  statsLabel: 'The group in numbers',
+  heroLabel: 'Introduction',
+  brandIndexLabel: 'Brand index',
+  whatsappShort: 'WhatsApp',
+  whatsappAria: 'Chat on WhatsApp',
+  stickyLabel: 'Quick contact',
+  promiseLabel: 'Our promise',
+  workLabel: 'Selected work',
 }
 
 export const nav: Link[] = [
@@ -36,17 +73,19 @@ export const nav: Link[] = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export const navCta: Link = { label: 'Book a consultation', href: site.bookingUrl }
+export const navCta = { label: 'Book a consultation', href: site.bookingUrl }
+export const navWhatsapp = { label: 'Chat on WhatsApp', href: site.whatsappUrl }
 
 export const hero = {
   eyebrow: 'Nizan Beauty Ventures',
   headline: ['Beauty, artistry', 'and weddings –', 'under one family.'],
   subheading:
     "Bridal makeup, couture sarees, Indo-Western fashion, an AI wedding planner and digital technology – Nizan Beauty Ventures brings six brands together under one family, grown from celebrity bridal artist Feeniya Nizan's studio in Calicut.",
-  primary: { label: 'Explore our brands', href: '#brands' },
-  secondary: { label: 'Book a bridal consultation', href: site.bookingUrl },
+  primary: { label: 'Book a consultation', href: site.bookingUrl },
+  secondary: { label: 'Chat on WhatsApp', href: site.whatsappUrl },
+  tertiary: { label: 'Explore our brands', href: '#brands' },
   // REPLACE with brand photo
-  image: { src: '/images/hero-bride.png', alt: 'A Kerala bride in a red and gold Kanjeevaram silk saree and temple jewellery, seated by a window' },
+  image: { src: '/images/hero-bride.webp', alt: 'A Kerala bride in a red and gold Kanjeevaram silk saree and temple jewellery, seated by a window' },
 }
 
 export type Stat = { value?: number; suffix?: string; text?: string; label: string }
@@ -98,7 +137,7 @@ export type Brand = {
   highlights: string[]
   promise?: string[]
   work?: { name: string; description: string }[]
-  cta: Link
+  cta: OptionalLink
   tone: BrandTone
   dark?: boolean
   visual: BrandVisual
@@ -107,6 +146,7 @@ export type Brand = {
 export const brandsIntro = {
   eyebrow: 'Six houses, one family',
   heading: 'Our brands',
+  body: 'Beauty, fashion and technology — six houses, each with its own craft, sharing one standard of care.',
 }
 
 export const brands: Brand[] = [
@@ -121,7 +161,7 @@ export const brands: Brand[] = [
     cta: { label: 'Visit Nizan Makeovers', href: 'https://nizanmakeovers.com/' },
     tone: 'ivory',
     // REPLACE with brand photo
-    visual: { type: 'image', src: '/images/nizan-makeovers.png', alt: "A makeup artist's hands applying blush to a bride with a soft brush" },
+    visual: { type: 'image', src: '/images/nizan-makeovers.webp', alt: "A makeup artist's hands applying blush to a bride with a soft brush" },
   },
   {
     slug: 'team-n-makeovers',
@@ -148,7 +188,7 @@ export const brands: Brand[] = [
     cta: { label: 'Book with Team N', href: 'https://teamnmakeovers.com/' },
     tone: 'blush',
     // REPLACE with brand photo
-    visual: { type: 'image', src: '/images/team-n.png', alt: 'A South Indian bride with jasmine in her hair and a gold coin necklace' },
+    visual: { type: 'image', src: '/images/team-n.webp', alt: 'A South Indian bride with jasmine in her hair and a gold coin necklace' },
   },
   {
     slug: 'wedeazy',
@@ -176,11 +216,11 @@ export const brands: Brand[] = [
     body: 'Tharini is an online saree label rooted in tradition. It focuses on Kanjeevaram silks, vintage sarees and other classic weaves, and offers customisation of sarees, blouses and handwork, so each piece fits the wearer and the occasion. Brides and families order online from anywhere.',
     highlightsLabel: 'Highlights',
     highlights: ['Kanjeevaram sarees', 'Vintage sarees', 'Custom blouses', 'Custom handwork', 'Online only'],
-    // REPLACE with the Get Tharini Instagram URL
-    cta: { label: 'Shop on Instagram', href: '#' },
+    // OWNER: add the Get Tharini Instagram URL as `href` and the button will appear.
+    cta: { label: 'Shop on Instagram' },
     tone: 'gold',
     // REPLACE with brand photo
-    visual: { type: 'image', src: '/images/tharini.png', alt: 'Folded Kanjeevaram silk sarees in deep maroon with gold zari borders' },
+    visual: { type: 'image', src: '/images/tharini.webp', alt: 'Folded Kanjeevaram silk sarees in deep maroon with gold zari borders' },
   },
   {
     slug: 'zivani-the-couture',
@@ -190,11 +230,11 @@ export const brands: Brand[] = [
     body: 'Zivani The Couture designs Indo-Western party wear for women who want to stand out without heavy outfits. Its collections include corsets, lehengas and fusion pieces – light, minimal and still made for a celebration. Ideal for receptions, cocktail nights, sangeet and parties.',
     highlightsLabel: 'Highlights',
     highlights: ['Indo-Western collections', 'Corsets', 'Lehengas', 'Minimal party wear', 'Reception & cocktail looks'],
-    // REPLACE with the Zivani The Couture Instagram URL
-    cta: { label: 'Explore Zivani', href: '#' },
+    // OWNER: add the Zivani The Couture Instagram URL as `href` and the button will appear.
+    cta: { label: 'Explore Zivani' },
     tone: 'ivory',
     // REPLACE with brand photo
-    visual: { type: 'image', src: '/images/zivani.png', alt: 'A woman in a champagne corset top and flowing lehenga skirt against a stone backdrop' },
+    visual: { type: 'image', src: '/images/zivani.webp', alt: 'A woman in a champagne corset top and flowing lehenga skirt against a stone backdrop' },
   },
   {
     slug: 'nizan-tech',
@@ -226,7 +266,7 @@ export const founder = {
   body: "Feeniya Nizan is an architect by training and a makeup artist by passion. She founded Nizan Makeovers in Calicut and grew it into one of Kerala's leading luxury bridal studios. With more than a decade in bridal makeup and hairstyling, she has styled brides across India, the UAE and Malaysia, works with celebrities, and teaches other artists through her masterclasses. Her architecture background shapes her work: an eye for structure, proportion and detail in every look.",
   instagram: { label: '@feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
   // REPLACE with brand photo
-  image: { src: '/images/founder.png', alt: 'Portrait of founder Feeniya Nizan holding a makeup brush' },
+  image: { src: '/images/founder.webp', alt: 'Portrait of founder Feeniya Nizan holding a makeup brush' },
 }
 
 export const why = {
@@ -257,7 +297,7 @@ export const cta = {
   primary: { label: 'Check availability', href: site.bookingUrl },
   secondary: { label: 'Chat on WhatsApp', href: site.whatsappUrl },
   // REPLACE with brand photo
-  image: { src: '/images/cta-jewellery.png', alt: "A bride's hennaed hands with gold bangles resting on red silk" },
+  image: { src: '/images/cta-jewellery.webp', alt: "A bride's hennaed hands with gold bangles resting on red silk" },
 }
 
 export const contact = {
@@ -267,6 +307,17 @@ export const contact = {
     title: 'Studio',
     address: ['Tower 2, 3rd Floor, Hilite Business Park', 'Kozhikode (Calicut), Kerala, India'],
     hours: 'Mon – Sun, 9:00 AM – 7:00 PM IST',
+    // Structured data (same facts as above, machine-readable)
+    schema: {
+      streetAddress: 'Tower 2, 3rd Floor, Hilite Business Park',
+      locality: 'Kozhikode',
+      region: 'Kerala',
+      country: 'IN',
+      telephone: '+919746514181',
+      email: 'inquiry@teamnmakeovers.com',
+      opens: '09:00',
+      closes: '19:00',
+    },
   },
   bookings: {
     title: 'Bookings',
@@ -297,9 +348,9 @@ export const contact = {
       {
         brand: 'Tharini & Zivani — orders through Instagram',
         links: [
-          // REPLACE with the real Instagram URLs
-          { label: 'Get Tharini', href: '#' },
-          { label: 'Zivani The Couture', href: '#' },
+          // OWNER: add the real Instagram URLs as `href`; links without one are hidden.
+          { label: 'Get Tharini' },
+          { label: 'Zivani The Couture' },
         ],
       },
     ],
@@ -312,11 +363,25 @@ export const contact = {
       { label: 'Instagram — @feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
       { label: 'Facebook — /nizanmakeover', href: 'https://www.facebook.com/nizanmakeover' },
       { label: 'YouTube — @nizanmakeovers', href: 'https://www.youtube.com/@nizanmakeovers' },
-      // REPLACE with the real Instagram URLs
-      { label: 'Get Tharini', href: '#' },
-      { label: 'Zivani The Couture', href: '#' },
+      // OWNER: add the real Instagram URLs as `href`; links without one are hidden.
+      { label: 'Get Tharini' },
+      { label: 'Zivani The Couture' },
     ],
   },
   legal:
     '© 2026 Nizan Beauty Ventures. Nizan Makeovers · Team N Makeovers · Tharini · Zivani The Couture · Nizan Tech · Wedeazy.',
+}
+
+export const notFound = {
+  eyebrow: 'Error 404',
+  heading: 'This page could not be found.',
+  body: 'The page you are looking for may have moved. You can return to the home page or message us on WhatsApp.',
+  home: 'Back to home',
+}
+
+export const errorPage = {
+  eyebrow: 'Something went wrong',
+  heading: 'We could not load this page.',
+  body: 'Please try again. If it keeps happening, message us on WhatsApp and we will help.',
+  retry: 'Try again',
 }

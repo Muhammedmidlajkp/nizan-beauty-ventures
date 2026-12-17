@@ -1,6 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,7 +10,7 @@
   --gold: #b8925a;
   --maroon: #5a1a22;
   /* Gold tuned for AA contrast as small text on ivory / on maroon */
-  --gold-deep: color-mix(in oklab, var(--gold) 72%, var(--ink));
+  --gold-deep: color-mix(in oklab, var(--gold) 58%, var(--ink));
   --gold-light: color-mix(in oklab, var(--gold) 62%, var(--ivory));
 
   /* Brand section tones */
@@ -43,6 +41,18 @@
   --input: var(--stone);
   --ring: var(--gold);
   --radius: 0.125rem;
+
+  /* Design tokens */
+  --header-h: 5rem;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 300ms;
+  --dur-slow: 500ms;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --header-h: 6rem;
+  }
 }
 
 @theme inline {
@@ -79,6 +89,10 @@
   --radius-sm: var(--radius);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
+
+  --radius-brand: 2px;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-bar: 0 -8px 30px -12px rgb(18 18 18 / 0.35);
 
   --animate-marquee: marquee 48s linear infinite;
   --animate-scroll-line: scroll-line 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -126,6 +140,17 @@
   }
 }
 
+/* One vertical rhythm for every full section */
+@utility section-y {
+  padding-block: 6rem;
+  @media (width >= 48rem) {
+    padding-block: 8rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 10rem;
+  }
+}
+
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -170,9 +195,19 @@
     background: var(--gold);
     color: var(--ink);
   }
+  /* Two-tone ring: visible (>= 3:1) on both ivory and ink backgrounds */
   :focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--ivory);
+  }
+  html {
+    color-scheme: light;
+    scroll-padding-top: var(--header-h);
+  }
+  main:focus {
+    outline: none;
+    box-shadow: none;
   }
 }
 
@@ -195,9 +230,18 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .animate-marquee,
   .animate-scroll-line,
   .animate-spin-slow {
     animation: none !important;
   }
+}
+
+.marquee-track[data-paused='true'],
+.marquee-root:hover .marquee-track,
+.marquee-root:focus-within .marquee-track {
+  animation-play-state: paused;
 }

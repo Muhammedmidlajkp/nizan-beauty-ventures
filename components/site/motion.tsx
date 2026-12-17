@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react'
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
+import { animate, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { cn } from '@/lib/utils'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
@@ -10,7 +11,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
+  y = 24,
 }: {
   children: ReactNode
   className?: string
@@ -18,15 +19,15 @@ export function Reveal({
   y?: number
 }) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 1, ease: EASE, delay }}
+      transition={{ duration: 0.8, ease: EASE, delay }}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -36,27 +37,30 @@ export function RevealLines({
   className,
   delay = 0,
   onMount = false,
+  id,
 }: {
   lines: string[]
   as?: ElementType
   className?: string
   delay?: number
   onMount?: boolean
+  id?: string
 }) {
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em]">
-          <motion.span
+        // The mask is taller than the line box so descenders (y, g, p) are never clipped
+        <span key={i} className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
+          <m.span
             className="block"
-            initial={{ y: '110%' }}
+            initial={{ y: '115%' }}
             {...(onMount
               ? { animate: { y: '0%' } }
               : { whileInView: { y: '0%' }, viewport: { once: true, margin: '-10% 0px' } })}
-            transition={{ duration: 1.15, ease: EASE, delay: delay + i * 0.12 }}
+            transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.1 }}
           >
-            {line}
-          </motion.span>
+            {line}{' '}
+          </m.span>
         </span>
       ))}
     </Tag>
@@ -67,23 +71,23 @@ export function ImageReveal({ children, className }: { children: ReactNode; clas
   const reduce = useReducedMotion()
   return (
     <div className={cn('relative overflow-hidden', className)}>
-      <motion.div
+      <m.div
         className="absolute inset-0"
         initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
         whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
         viewport={{ once: true, margin: '-15% 0px' }}
-        transition={{ duration: 1.2, ease: EASE }}
+        transition={{ duration: 1, ease: EASE }}
       >
-        <motion.div
+        <m.div
           className="absolute inset-0"
-          initial={reduce ? false : { scale: 1.08 }}
+          initial={reduce ? false : { scale: 1.06 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, margin: '-15% 0px' }}
-          transition={{ duration: 1.8, ease: EASE }}
+          transition={{ duration: 1.4, ease: EASE }}
         >
           {children}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
   )
 }
@@ -104,39 +108,41 @@ export function Parallax({
 
   return (
     <div ref={ref} className={cn('absolute inset-0 overflow-hidden', className)}>
-      <motion.div style={{ y: reduce ? 0 : y }} className="absolute inset-x-0 -top-[10%] -bottom-[10%]">
+      <m.div style={{ y: reduce ? 0 : y }} className="absolute inset-x-0 -top-[10%] -bottom-[10%]">
         {children}
-      </motion.div>
+      </m.div>
     </div>
   )
 }
 
 export function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
+  const textRef = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
   const reduce = useReducedMotion()
-  const [value, setValue] = useState(0)
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('en-IN')}${suffix}`
 
+  // The final value is rendered by default (visible without JS / with reduced motion);
+  // the count-up writes straight to the DOM so React does not re-render every frame.
   useEffect(() => {
-    if (!inView) return
-    if (reduce) {
-      setValue(to)
-      return
-    }
+    if (!inView || reduce || !textRef.current) return
+    const node = textRef.current
     const controls = animate(0, to, {
-      duration: 2.2,
+      duration: 1.8,
       ease: EASE,
-      onUpdate: (n) => setValue(Math.round(n)),
+      onUpdate: (n) => {
+        node.textContent = fmt(n)
+      },
     })
     return () => controls.stop()
-  }, [inView, reduce, to])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, reduce, to, suffix])
 
-  const final = `${to.toLocaleString('en-IN')}${suffix}`
   return (
-    <span ref={ref} aria-label={final}>
-      <span aria-hidden="true">
-        {value.toLocaleString('en-IN')}
-        {suffix}
+    <span ref={ref}>
+      <span className="sr-only">{fmt(to)}</span>
+      <span ref={textRef} aria-hidden="true">
+        {fmt(to)}
       </span>
     </span>
   )

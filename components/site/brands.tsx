@@ -4,9 +4,10 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { brands, brandsIntro, type Brand } from '@/lib/content'
+import { brands, brandsIntro, hasHref, ui, type Brand } from '@/lib/content'
 import { cn } from '@/lib/utils'
-import { ImageReveal, Parallax, Reveal, RevealLines } from './motion'
+import { ImageReveal, Parallax, Reveal } from './motion'
+import { Section, SectionHeading } from './section'
 import { TextLink } from './links'
 import { TechVisual, WedeazyPhone } from './brand-visuals'
 
@@ -16,20 +17,20 @@ function BrandVisual({ brand }: { brand: Brand }) {
   return (
     <ImageReveal className="aspect-[4/5] w-full bg-stone">
       <Parallax amount={7}>
-        <Image src={brand.visual.src} alt={brand.visual.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <Image src={brand.visual.src} alt={brand.visual.alt} fill sizes="(min-width: 1280px) 640px, (min-width: 768px) 55vw, 100vw" className="object-cover" />
       </Parallax>
     </ImageReveal>
   )
 }
 
-function BrandBlock({ brand, reverse, onActive }: { brand: Brand; reverse: boolean; onActive: () => void }) {
+function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: number; reverse: boolean; onActive: (i: number) => void }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { margin: '-45% 0px -45% 0px' })
   const dark = brand.dark
 
   useEffect(() => {
-    if (inView) onActive()
-  }, [inView, onActive])
+    if (inView) onActive(index)
+  }, [inView, index, onActive])
 
   return (
     <article
@@ -37,18 +38,18 @@ function BrandBlock({ brand, reverse, onActive }: { brand: Brand; reverse: boole
       id={brand.slug}
       aria-labelledby={`${brand.slug}-name`}
       className={cn(
-        'scroll-mt-24 py-16 md:py-24',
+        'scroll-mt-(--header-h) py-16 md:py-24',
         dark
           ? 'bg-ink px-6 py-16 text-ivory [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
           : 'border-t border-border first:border-t-0',
       )}
     >
-      <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
-        <div className={cn('md:col-span-7', reverse && 'md:order-2')}>
+      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10 xl:gap-16">
+        <div className={cn('min-w-0', reverse && 'md:order-2')}>
           <BrandVisual brand={brand} />
         </div>
 
-        <div className={cn('flex flex-col md:col-span-5', reverse && 'md:order-1')}>
+        <div className={cn('flex min-w-0 flex-col', reverse && 'md:order-1')}>
           <Reveal>
             <div className="flex items-center gap-4">
               <span className={cn('font-serif text-lg', dark ? 'text-gold' : 'text-gold-deep')}>{brand.index}</span>
@@ -93,7 +94,7 @@ function BrandBlock({ brand, reverse, onActive }: { brand: Brand; reverse: boole
 
           {brand.promise && (
             <Reveal delay={0.25} className="mt-8">
-              <p className="eyebrow">Our promise</p>
+              <p className="eyebrow">{ui.promiseLabel}</p>
               <ul className="mt-4 flex flex-col">
                 {brand.promise.map((p) => (
                   <li key={p} className="flex gap-3 border-t border-foreground/10 py-3 text-sm leading-relaxed">
@@ -107,7 +108,7 @@ function BrandBlock({ brand, reverse, onActive }: { brand: Brand; reverse: boole
 
           {brand.work && (
             <Reveal delay={0.25} className="mt-8">
-              <p className="eyebrow">Selected work</p>
+              <p className="eyebrow">{ui.workLabel}</p>
               <ol className="mt-4 flex flex-col">
                 {brand.work.map((w, i) => (
                   <li key={w.name} className="grid grid-cols-[2rem_1fr] gap-x-2 border-t border-ivory/15 py-3 sm:grid-cols-[2rem_9rem_1fr]">
@@ -120,11 +121,13 @@ function BrandBlock({ brand, reverse, onActive }: { brand: Brand; reverse: boole
             </Reveal>
           )}
 
-          <Reveal delay={0.3} className="mt-10">
-            <TextLink href={brand.cta.href} tone={dark ? 'light' : 'dark'}>
-              {brand.cta.label}
-            </TextLink>
-          </Reveal>
+          {hasHref(brand.cta) && (
+            <Reveal delay={0.3} className="mt-10">
+              <TextLink href={brand.cta.href} tone={dark ? 'light' : 'dark'}>
+                {brand.cta.label}
+              </TextLink>
+            </Reveal>
+          )}
         </div>
       </div>
     </article>
@@ -133,39 +136,31 @@ function BrandBlock({ brand, reverse, onActive }: { brand: Brand; reverse: boole
 
 export function Brands() {
   const [active, setActive] = useState(0)
-  const handlers = useRef(brands.map((_, i) => () => setActive(i)))
 
   return (
-    <section
+    <Section
       id="brands"
-      aria-labelledby="brands-heading"
-      className="py-24 transition-colors duration-1000 ease-out md:py-32"
+      labelledBy="brands-heading"
+      className="transition-colors duration-1000 ease-out"
       style={{ backgroundColor: `var(--tone-${brands[active].tone})` }}
     >
       <div className="shell">
         <div className="flex flex-col gap-6 border-b border-border pb-14 md:flex-row md:items-end md:justify-between md:pb-20">
           <div>
-            <Reveal>
-              <p className="eyebrow">{brandsIntro.eyebrow}</p>
-            </Reveal>
-            <h2 id="brands-heading" className="sr-only">
-              {brandsIntro.heading}
-            </h2>
-            <RevealLines
-              as="p"
+            <SectionHeading
+              id="brands-heading"
+              eyebrow={brandsIntro.eyebrow}
               lines={[brandsIntro.heading]}
-              className="mt-6 font-serif text-[clamp(3.25rem,9vw,8.5rem)] font-light leading-[0.9] tracking-[-0.03em]"
+              className="text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.9] tracking-[-0.03em]"
             />
           </div>
           <Reveal delay={0.1}>
-            <p className="max-w-sm text-base leading-relaxed text-muted-foreground">
-              Beauty, fashion and technology — six houses, each with its own craft, sharing one standard of care.
-            </p>
+            <p className="max-w-sm text-base leading-relaxed text-muted-foreground text-pretty">{brandsIntro.body}</p>
           </Reveal>
         </div>
 
-        <div className="grid lg:grid-cols-[190px_1fr] lg:gap-12 xl:gap-16">
-          <aside aria-label="Brand index" className="hidden lg:sticky lg:top-36 lg:block lg:self-start lg:pt-24">
+        <div className="grid lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12 xl:gap-16">
+          <aside aria-label={ui.brandIndexLabel} className="hidden lg:sticky lg:top-36 lg:block lg:self-start lg:pt-24">
             <ol className="flex flex-col">
               {brands.map((b, i) => (
                 <li key={b.slug}>
@@ -193,11 +188,11 @@ export function Brands() {
 
           <div>
             {brands.map((brand, i) => (
-              <BrandBlock key={brand.slug} brand={brand} reverse={i % 2 === 1} onActive={handlers.current[i]} />
+              <BrandBlock key={brand.slug} brand={brand} index={i} reverse={i % 2 === 1} onActive={setActive} />
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

@@ -1,15 +1,17 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Sparkles } from 'lucide-react'
 import { ImageReveal } from './motion'
 
 export function WedeazyPhone() {
+  const reduce = useReducedMotion()
   return (
     <ImageReveal className="aspect-[4/5] w-full bg-maroon">
       <div
         role="img"
-        aria-label="Wedeazy app showing a 128-day wedding countdown, an AI assistant message and bridal service cards"
+        aria-label="Illustration of the Wedeazy app showing a 128-day wedding countdown, an AI assistant message and bridal service cards"
         className="absolute inset-0 flex items-center justify-center bg-maroon"
       >
         <span
@@ -18,10 +20,10 @@ export function WedeazyPhone() {
         >
           Wedeazy
         </span>
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="relative w-[58%] max-w-[290px]"
-          animate={{ y: [0, -14, 0] }}
+          animate={reduce ? undefined : { y: [0, -14, 0] }}
           transition={{ duration: 7, ease: 'easeInOut', repeat: Infinity }}
         >
           <div className="aspect-[9/19] rounded-[2.6rem] bg-ink p-2">
@@ -66,7 +68,7 @@ export function WedeazyPhone() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </ImageReveal>
   )

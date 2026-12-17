@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react'
-import { contact } from '@/lib/content'
+import { contact, hasHref, ui } from '@/lib/content'
 import { Reveal } from './motion'
+import { externalProps, NewTabHint } from './links'
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
-  const external = href.startsWith('http')
   return (
     <a
       href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="text-sm leading-relaxed text-ivory/85 underline-offset-4 transition-colors duration-500 hover:text-gold hover:underline"
+      {...externalProps(href)}
+      className="inline-flex min-h-11 items-center text-sm leading-relaxed text-ivory/90 underline-offset-4 transition-colors duration-(--dur-slow) hover:text-gold hover:underline"
     >
       {children}
+      <NewTabHint href={href} />
     </a>
   )
 }
@@ -24,45 +25,57 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function Groups({ groups }: { groups: { brand: string; links: { label: string; href: string }[] }[] }) {
+type Group = { brand: string; links: { label: string; href?: string }[] }
+
+function Groups({ groups }: { groups: Group[] }) {
   return (
     <div className="flex flex-col gap-6">
-      {groups.map((g) => (
-        <div key={g.brand} className="flex flex-col gap-1">
-          <p className="font-serif text-xl">{g.brand}</p>
-          {g.links.map((l) => (
-            <FooterLink key={l.label} href={l.href}>
-              {l.label}
-            </FooterLink>
-          ))}
-        </div>
-      ))}
+      {groups
+        .map((g) => ({ ...g, links: g.links.filter(hasHref) }))
+        .filter((g) => g.links.length > 0)
+        .map((g) => (
+          <div key={g.brand} className="flex flex-col">
+            <p className="font-serif text-xl">{g.brand}</p>
+            {g.links.map((l) => (
+              <FooterLink key={l.label} href={l.href}>
+                {l.label}
+              </FooterLink>
+            ))}
+          </div>
+        ))}
     </div>
   )
 }
 
 export function Footer() {
   return (
-    <footer id="contact" className="overflow-hidden bg-ink pt-24 text-ivory md:pt-32 [--eyebrow:var(--color-gold)]">
+    <footer
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-(--header-h) overflow-hidden bg-ink pt-24 pb-[env(safe-area-inset-bottom)] text-ivory md:pt-32 max-lg:pb-24 [--eyebrow:var(--color-gold)]"
+    >
       <div className="shell">
         <Reveal>
           <p className="eyebrow">{contact.eyebrow}</p>
-          <h2 className="mt-6 max-w-3xl font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1] tracking-[-0.02em] text-balance">
+          <h2
+            id="contact-heading"
+            className="mt-6 max-w-3xl font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1] tracking-[-0.02em] text-balance"
+          >
             {contact.heading}
           </h2>
         </Reveal>
 
         <div className="mt-16 grid gap-12 border-t border-ivory/15 pt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <Column title={contact.studio.title}>
-            <address className="text-sm not-italic leading-relaxed text-ivory/85">
+            <address className="text-sm not-italic leading-relaxed text-ivory/90">
               {contact.studio.address.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </address>
-            <p className="text-sm leading-relaxed text-ivory/65">
-              <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-ivory/60">Hours</span>
+            <p className="text-sm leading-relaxed text-ivory/75">
+              <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-ivory/70">{ui.hoursLabel}</span>
               {contact.studio.hours}
             </p>
           </Column>
@@ -73,8 +86,8 @@ export function Footer() {
             <Groups groups={contact.tech.groups} />
           </Column>
           <Column title={contact.social.title}>
-            <ul className="flex flex-col gap-1">
-              {contact.social.links.map((l) => (
+            <ul className="flex flex-col">
+              {contact.social.links.filter(hasHref).map((l) => (
                 <li key={l.label}>
                   <FooterLink href={l.href}>{l.label}</FooterLink>
                 </li>
@@ -92,7 +105,7 @@ export function Footer() {
       </p>
 
       <div className="shell mt-10 border-t border-ivory/15 py-8">
-        <p className="text-xs leading-relaxed text-ivory/60">{contact.legal}</p>
+        <p className="text-xs leading-relaxed text-ivory/75">{contact.legal}</p>
       </div>
     </footer>
   )

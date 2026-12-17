@@ -1,7 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
-import { brands, contact, site } from '@/lib/content'
+import { brands, contact, hasHref, site } from '@/lib/content'
+import { siteUrl } from '@/lib/site-url'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -10,17 +11,15 @@ const cormorant = Cormorant_Garamond({
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
+  adjustFontFallback: true,
 })
 
 const manrope = Manrope({
   subsets: ['latin'],
   variable: '--font-manrope',
   display: 'swap',
+  adjustFontFallback: true,
 })
-
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'http://localhost:3000'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,20 +27,21 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: site.keywords,
   applicationName: site.name,
-  generator: 'v0.app',
+  authors: [{ name: site.founderName }],
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
+    url: '/',
     siteName: site.name,
     title: site.title,
     description: site.description,
-    locale: 'en_IN',
-    images: [{ url: '/images/hero-bride.png', width: 1344, height: 756, alt: 'A Kerala bride in Kanjeevaram silk' }],
+    locale: site.locale,
+    // The image itself comes from app/opengraph-image.tsx (1200×630)
   },
   twitter: {
     card: 'summary_large_image',
     title: site.title,
     description: site.description,
-    images: ['/images/hero-bride.png'],
   },
   icons: {
     icon: [
@@ -56,46 +56,48 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light',
   themeColor: '#FAF7F2',
+  viewportFit: 'cover',
 }
 
+const s = contact.studio.schema
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: site.name,
     alternateName: site.shortName,
     url: siteUrl,
-    founder: { '@type': 'Person', name: 'Feeniya Nizan' },
-    sameAs: contact.social.links.map((l) => l.href).filter((h) => h.startsWith('http')),
+    founder: { '@type': 'Person', name: site.founderName },
+    sameAs: contact.social.links.filter(hasHref).map((l) => l.href),
     subOrganization: brands.map((b) => ({
       '@type': 'Organization',
       name: b.name,
       description: b.tagline,
-      ...(b.cta.href.startsWith('http') ? { url: b.cta.href } : {}),
+      ...(hasHref(b.cta) ? { url: b.cta.href } : {}),
     })),
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BeautySalon',
     name: 'Nizan Makeovers',
-    parentOrganization: { '@type': 'Organization', name: site.name },
-    url: 'https://nizanmakeovers.com/',
-    image: `${siteUrl}/images/hero-bride.png`,
-    telephone: '+91 97465 14181',
-    email: 'inquiry@teamnmakeovers.com',
-    priceRange: '₹₹₹',
+    parentOrganization: { '@id': `${siteUrl}/#organization` },
+    url: brands[0].cta.href,
+    image: `${siteUrl}/opengraph-image`,
+    telephone: s.telephone,
+    email: s.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Tower 2, 3rd Floor, Hilite Business Park',
-      addressLocality: 'Kozhikode',
-      addressRegion: 'Kerala',
-      addressCountry: 'IN',
+      streetAddress: s.streetAddress,
+      addressLocality: s.locality,
+      addressRegion: s.region,
+      addressCountry: s.country,
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '09:00',
-      closes: '19:00',
+      opens: s.opens,
+      closes: s.closes,
     },
   },
 ]
@@ -108,12 +110,16 @@ export default function RootLayout({
   return (
     <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable} bg-background`}>
       <body className="font-sans antialiased">
+        {/* Without JavaScript, reveal-on-scroll content must still be visible */}
+        <noscript>
+          <style>{'[style*="opacity"]{opacity:1!important}[style*="transform"]{transform:none!important}[style*="clip-path"]{clip-path:none!important}'}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   )

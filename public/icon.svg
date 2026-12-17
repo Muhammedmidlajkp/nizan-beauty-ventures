@@ -1,26 +1,15 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    @media (prefers-color-scheme: light) {
-      .background { fill: black; }
-      .foreground { fill: white; }
-    }
+    .bg { fill: #5A1A22; }
+    .frame { stroke: #B8925A; stroke-opacity: 0.72; }
+    .fg { fill: #FAF7F2; }
     @media (prefers-color-scheme: dark) {
-      .background { fill: white; }
-      .foreground { fill: black; }
+      .bg { fill: #FAF7F2; }
+      .frame { stroke: #B8925A; stroke-opacity: 0.85; }
+      .fg { fill: #5A1A22; }
     }
   </style>
-  <g clip-path="url(#clip0_7960_43945)">
-    <rect class="background" width="180" height="180" rx="37" />
-    <g style="transform: scale(95%); transform-origin: center">
-      <path class="foreground"
-        d="M101.141 53H136.632C151.023 53 162.689 64.6662 162.689 79.0573V112.904H148.112V79.0573C148.112 78.7105 148.098 78.3662 148.072 78.0251L112.581 112.898C112.701 112.902 112.821 112.904 112.941 112.904H148.112V126.672H112.941C98.5504 126.672 86.5638 114.891 86.5638 100.5V66.7434H101.141V100.5C101.141 101.15 101.191 101.792 101.289 102.422L137.56 66.7816C137.255 66.7563 136.945 66.7434 136.632 66.7434H101.141V53Z" />
-      <path class="foreground"
-        d="M65.2926 124.136L14 66.7372H34.6355L64.7495 100.436V66.7372H80.1365V118.47C80.1365 126.278 70.4953 129.958 65.2926 124.136Z" />
-    </g>
-  </g>
-  <defs>
-    <clipPath id="clip0_7960_43945">
-      <rect width="180" height="180" fill="white" />
-    </clipPath>
-  </defs>
+  <rect class="bg" width="180" height="180" rx="37" />
+  <rect class="frame" x="11" y="11" width="158" height="158" rx="26" stroke-width="3" />
+  <path class="fg" d="M145.21 45.86 Q137.98 45.86 134.85 47.31 Q131.72 48.77 130.97 51.60 Q130.23 54.43 130.23 60.85 L130.23 141.00 L123.37 141.00 L57.23 62.41 L57.23 118.11 Q57.23 124.45 58.01 127.32 Q58.80 130.19 62.00 131.72 Q65.21 133.25 72.37 133.25 L72.37 140.11 L34.79 140.11 L34.79 133.25 Q41.50 133.25 44.52 131.72 Q47.54 130.19 48.25 127.32 Q48.95 124.45 48.95 118.11 L48.95 66.51 Q48.95 60.25 48.62 57.12 Q48.28 53.99 47.02 51.64 Q45.75 49.29 42.88 47.84 Q40.01 46.38 34.94 45.86 L34.94 39.00 L64.39 39.00 L121.95 107.00 L121.95 60.85 Q121.95 55.18 121.17 52.16 Q120.38 49.14 117.29 47.50 Q114.20 45.86 107.48 45.86 L107.48 39.00 L145.21 39.00 Z" />
 </svg>

@@ -9,6 +9,8 @@ export const hasHref = <T extends { href?: string }>(l: T): l is T & { href: str
 
 export const site = {
   name: 'Nizan Beauty Ventures',
+  // Production domain (canonical URL, sitemap, Open Graph, structured data)
+  url: 'https://www.nbvglobal.com',
   shortName: 'NBV Global',
   // NEEDS OWNER APPROVAL: shortened to fit search limits (title <= 60, description <= 155 chars).
   title: 'Nizan Beauty Ventures | Bridal Makeup & Fashion, Kerala',

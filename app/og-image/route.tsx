@@ -3,17 +3,20 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { site } from '@/lib/content'
 
-export const alt = site.title
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+// Social share image (1200×630). Served as a plain static route so its absolute URL
+// can be set explicitly in metadata (see app/layout.tsx).
+export const dynamic = 'force-static'
 
-export default async function Image() {
+const size = { width: 1200, height: 630 }
+
+export async function GET() {
   // Hero photo (already in the repo) as a dark, text-safe backdrop
   const photo = await readFile(join(process.cwd(), 'public/images/hero-bride.webp'))
   const src = `data:image/webp;base64,${photo.toString('base64')}`
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#121212', color: '#FAF7F2' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by ImageResponse, not by the browser */}
         <img src={src} alt="" width={1200} height={630} style={{ position: 'absolute', inset: 0, width: 1200, height: 630, objectFit: 'cover', objectPosition: '72% 40%' }} />
         <div style={{ position: 'absolute', inset: 0, display: 'flex', background: 'linear-gradient(90deg, rgba(18,18,18,0.92) 0%, rgba(18,18,18,0.55) 55%, rgba(18,18,18,0) 100%)' }} />
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 80px', width: 760 }}>

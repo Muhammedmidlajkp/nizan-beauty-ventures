@@ -1,8 +1,6 @@
-// Production origin. Set NEXT_PUBLIC_SITE_URL (e.g. https://www.example.com) in Vercel;
-// falls back to the Vercel production URL, then localhost for local development only.
-const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '')
-const fromVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : undefined
+import { site } from './content'
 
-export const siteUrl = fromEnv ?? fromVercel ?? 'http://localhost:3000'
+// Canonical origin. Defaults to the production domain in lib/content.ts so canonical links,
+// sitemap, robots, Open Graph and JSON-LD always point at it (also on Preview deployments).
+// NEXT_PUBLIC_SITE_URL can override it, e.g. for a staging domain.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? site.url).replace(/\/$/, '')

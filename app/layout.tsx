@@ -36,12 +36,13 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     locale: site.locale,
-    // The image itself comes from app/opengraph-image.tsx (1200×630)
+    images: [{ url: `${siteUrl}/og-image`, width: 1200, height: 630, alt: site.title, type: 'image/png' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: site.title,
     description: site.description,
+    images: [`${siteUrl}/og-image`],
   },
   icons: {
     icon: [
@@ -83,7 +84,7 @@ const jsonLd = [
     name: 'Nizan Makeovers',
     parentOrganization: { '@id': `${siteUrl}/#organization` },
     url: brands[0].cta.href,
-    image: `${siteUrl}/opengraph-image`,
+    image: `${siteUrl}/og-image`,
     telephone: s.telephone,
     email: s.email,
     address: {

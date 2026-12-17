@@ -212,6 +212,7 @@ Not done / deferred:
 - S-06/S-07 shortened title/description are provisional — owner approval.
 - H-07 the npm lockfile was removed in favour of `pnpm-lock.yaml` (see decisions).
 - Unused-JS (~80 KiB) and "legacy JS" Lighthouse hints remain; they come from framework/runtime chunks and no longer affect the score.
+- OG image moved from `app/opengraph-image.tsx` to the static route `app/og-image/route.tsx` so its URL is always absolute on the production domain (the file convention fell back to `localhost` when self-hosted).
 - CSP + Vercel Analytics was **not** exercised live (Analytics is off outside Vercel). Check the console on the first Preview deployment.
 
 ## Decisions log
@@ -227,7 +228,7 @@ Not done / deferred:
 10. Focus ring changed from gold to a two-tone ink/ivory ring (gold failed 3:1 on ivory).
 
 ## NEEDS OWNER APPROVAL
-- **Production domain**: set `NEXT_PUBLIC_SITE_URL` in Vercel (sitemap/OG/canonical/JSON-LD use it).
+- ~~Production domain~~ — resolved: `https://www.nbvglobal.com` (set in `lib/content.ts`). Remaining: make `www` primary in Vercel and redirect the apex to it.
 - **Missing URLs**: Tharini and Zivani The Couture Instagram links (content.ts, 3 places each); the brand buttons reappear automatically once `href` is set.
 - **WhatsApp prefilled message** (`site.whatsappMessage`) and which number is the main enquiry line (currently the Team N number 96454 24281).
 - **Wedeazy URL** `https://weddesy.nizantech.com/` — confirm spelling ("weddesy" vs "wedeazy").

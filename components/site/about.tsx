@@ -19,7 +19,7 @@ export function About() {
           </div>
         </div>
 
-        <ul className="mt-20 grid border-t border-border md:mt-28 md:grid-cols-3">
+        <ul className="mt-20 grid border-t border-border md:mt-28 md:grid-cols-[repeat(3,minmax(0,1fr))]">
           {about.pillars.map((pillar, i) => (
             <li key={pillar.title} className="border-b border-border md:border-b-0 md:border-l md:first:border-l-0">
               <Reveal delay={i * 0.12} className="flex h-full flex-col gap-10 py-10 md:px-8 md:py-14 md:first:pl-0">
@@ -32,7 +32,7 @@ export function About() {
                   {pillar.brands.map((b) => (
                     <li
                       key={b}
-                      className="border-t border-border py-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
+                      className="border-t border-border py-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground [overflow-wrap:anywhere]"
                     >
                       {b}
                     </li>

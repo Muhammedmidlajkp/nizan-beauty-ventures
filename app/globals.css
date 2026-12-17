@@ -204,6 +204,19 @@
   html {
     color-scheme: light;
   }
+  /* Reflow safety for large text-zoom: a word may wrap only if it would otherwise overflow its box */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dt,
+  dd,
+  figcaption,
+  address,
+  a {
+    overflow-wrap: anywhere;
+  }
   main:focus {
     outline: none;
     box-shadow: none;

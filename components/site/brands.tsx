@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { brands, brandsIntro, hasHref, ui, type Brand } from '@/lib/content'
+import { brands, brandsIntro, ui, type Brand } from '@/lib/content'
 import { cn } from '@/lib/utils'
 import { ImageReveal, Parallax, Reveal } from './motion'
 import { Section, SectionHeading } from './section'
@@ -82,7 +82,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
                 <li
                   key={h}
                   className={cn(
-                    'rounded-[2px] border px-3 py-2 text-xs leading-snug tracking-wide',
+                    'rounded-[2px] border px-3 py-2 text-[0.8125rem] leading-snug tracking-wide',
                     dark ? 'border-ivory/20 text-ivory/85' : 'border-foreground/15 text-foreground/80',
                   )}
                 >
@@ -121,7 +121,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
             </Reveal>
           )}
 
-          {hasHref(brand.cta) && (
+          {brand.cta && (
             <Reveal delay={0.3} className="mt-10">
               <TextLink href={brand.cta.href} tone={dark ? 'light' : 'dark'}>
                 {brand.cta.label}

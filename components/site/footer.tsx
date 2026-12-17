@@ -65,7 +65,7 @@ export function Footer() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-12 border-t border-ivory/15 pt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-12 border-t border-ivory/15 pt-12 md:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(4,minmax(0,1fr))] lg:gap-10">
           <Column title={contact.studio.title}>
             <address className="text-sm not-italic leading-relaxed text-ivory/90">
               {contact.studio.address.map((line) => (

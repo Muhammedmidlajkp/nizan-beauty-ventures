@@ -10,7 +10,7 @@ export function Founder() {
       aria-labelledby="founder-heading"
       className="section-y scroll-mt-(--header-h) bg-maroon text-ivory [--eyebrow:var(--color-gold-light)]"
     >
-      <div className="shell grid items-center gap-14 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:gap-8">
+      <div className="shell grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:gap-8">
         <div className="lg:col-span-5">
           <ImageReveal className="aspect-[4/5] w-full bg-ink/20">
             <Parallax amount={6}>

@@ -21,7 +21,7 @@ export function StickyCta() {
   }, [])
 
   const base =
-    'inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-(--radius-brand) px-2 text-center text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.1em] sm:px-4 sm:text-xs sm:tracking-[0.16em] transition-colors duration-(--dur-slow)'
+    'inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-(--radius-brand) px-2 text-center [overflow-wrap:anywhere] text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.1em] sm:px-4 sm:text-xs sm:tracking-[0.16em] transition-colors duration-(--dur-slow)'
 
   return (
     <div

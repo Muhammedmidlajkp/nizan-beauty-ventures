@@ -75,7 +75,7 @@ const jsonLd = [
       '@type': 'Organization',
       name: b.name,
       description: b.tagline,
-      ...(hasHref(b.cta) ? { url: b.cta.href } : {}),
+      ...(b.cta ? { url: b.cta.href } : {}),
     })),
   },
   {
@@ -83,7 +83,7 @@ const jsonLd = [
     '@type': 'BeautySalon',
     name: 'Nizan Makeovers',
     parentOrganization: { '@id': `${siteUrl}/#organization` },
-    url: brands[0].cta.href,
+    url: brands[0].cta?.href,
     image: `${siteUrl}/og-image`,
     telephone: s.telephone,
     email: s.email,

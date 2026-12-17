@@ -54,7 +54,7 @@ Columns: ID | Category | Severity | Location | Evidence | Problem → impact | F
 | ID | Sev | Location | Problem → impact | Fix | Status |
 |---|---|---|---|---|---|
 | A-01 | High | hero.tsx, navbar.tsx, whole page; all widths | WhatsApp, the channel most Kerala families use, appears only in the last section. No sticky CTA on mobile. | Add accessible floating WhatsApp button (safe-area aware, hides near footer-free overlap), WhatsApp link in mobile menu, prefilled `?text=`. | Open |
-| A-02 | Medium | content.ts `site.whatsappUrl` | `wa.me` link has no prefilled message → user lands on an empty chat. | Encode a prefilled enquiry message in content.ts. Wording = **NEEDS OWNER APPROVAL** (provisional text used). | Open |
+| A-02 | Medium | content.ts `site.whatsappUrl` | `wa.me` link has no prefilled message → user lands on an empty chat. | Encode a prefilled enquiry message in content.ts. | Fixed |
 | A-03 | High | content.ts L180,194,301,302,316,317 | Six `href: '#'` placeholders (Tharini/Zivani). Clicking jumps to top. | Cannot invent URLs. Render these as non-links ("Orders via Instagram – link coming") or hide until set; list in owner-approval. | Open |
 | A-04 | Medium | navbar.tsx | Booking CTA hidden below `md`; mobile only has it inside the menu. | Keep it in the menu and add the sticky bar (A-01). | Open |
 | A-05 | Medium | navbar.tsx | No active-section highlight; anchors rely on Lenis `anchors:true` with fixed header offset not set → heading can sit under the 80–96 px header. | `scroll-margin-top` on sections + active-link state via IntersectionObserver. | Open |
@@ -124,8 +124,8 @@ Columns: ID | Category | Severity | Location | Evidence | Problem → impact | F
 | S-02 | Medium | layout.tsx OG | OG image = 2 MB PNG, declared 1344×756. | `app/opengraph-image.tsx` (1200×630) generated at build from brand text + hero. | Open |
 | S-03 | Low | layout.tsx L31 | `generator: 'v0.app'`. | Remove. | Open |
 | S-04 | Medium | – | No `robots.ts`, `sitemap.ts`, canonical. | Add. | Open |
-| S-05 | Medium | layout.tsx JSON-LD | Hard-coded phone/email/hours/priceRange `₹₹₹` (price range is an invented rating-like claim) outside `content.ts`. | Pull from content.ts, drop `priceRange` (**NEEDS OWNER APPROVAL** to re-add). | Open |
-| S-06 | Low | title | Title is 66 chars (limit 60). | Shorten (**NEEDS OWNER APPROVAL** wording; provisional used). | Open |
+| S-05 | Medium | layout.tsx JSON-LD | Hard-coded phone/email/hours/priceRange `₹₹₹` (price range is an invented rating-like claim) outside `content.ts`. | Pull from content.ts, drop `priceRange`. | Fixed |
+| S-06 | Low | title | Title is 66 chars (limit 60). | Shorten. | Fixed |
 | S-07 | Low | description | 233 chars (> 155). | Shorten (owner approval). | Open |
 
 ### Code hygiene / security
@@ -136,11 +136,11 @@ Columns: ID | Category | Severity | Location | Evidence | Problem → impact | F
 | H-03 | Medium | app/ | No `not-found.tsx` / `error.tsx`. | Add on-brand pages with WhatsApp CTA. | Open |
 | H-04 | Low | public/ | `placeholder*.{svg,png,jpg}` unreferenced; `.DS_Store`; `components/ui/button.tsx`, `class-variance-authority`, `shadcn`, `@base-ui/react`, `tw-animate-css` imports unused by the page. | Verify with grep, remove unused. | Open |
 | H-05 | Low | .gitignore | Missing `.DS_Store`. | Add. | Open |
-| H-06 | Medium | next.config headers | No CSP, no frame-ancestors; HSTS lacks `includeSubDomains; preload`. | Add CSP (self + Vercel analytics, inline for Next), `X-Frame-Options: DENY`. HSTS preload → **NEEDS OWNER APPROVAL**, not enabled. | Open |
+| H-06 | Medium | next.config headers | No CSP, no frame-ancestors; HSTS lacks `includeSubDomains; preload`. | Add CSP (self + Vercel analytics, inline for Next), `X-Frame-Options: DENY`. HSTS preload deliberately not enabled (irreversible). | Fixed |
 | H-07 | Low | package.json | Two lockfiles (npm + pnpm); `packageManager: pnpm@12.3.4`; pnpm is not installed on this machine, so all scripts were run through `npm`. | Report; keep both untouched (**decision**: not deleting lockfiles). | Deferred (owner) |
 | H-08 | Info | localhost | `/_vercel/insights/script.js` 404 when running `next start` outside Vercel (console "errors"). Expected; disappears on Vercel. | Render `<Analytics/>` only when `process.env.VERCEL`. | Open |
 
-### Content / UX writing (all **NEEDS OWNER APPROVAL**; nothing changed unilaterally)
+### Content / UX writing (resolved, see “Owner items — resolution” at the end)
 - Stats "2,000+ bridal transformations", "10+ years", "10+ masterclasses" and "Thousands of brides styled and a large social following" (why.items) are owner-supplied but **unverified by me**; "Thousands" contradicts "2,000+". Suggest "Over 2,000 brides styled" everywhere, or remove "large social following" unless a follower count is provided.
 - "celebrity bridal artist" / "works with celebrities": claim needs a named, public proof point.
 - Team N "from ₹26,500" is a price claim: confirm it is current.
@@ -199,14 +199,13 @@ Caveat: scores are lab numbers on localhost. Re-run PageSpeed Insights on the de
 - Keyboard: skip link is first tab stop; menu moves focus in, traps Tab, closes on Esc/link click, restores focus to the toggle, locks scroll and makes the page `inert`; marquee pause works (`animation-play-state: paused`); header anchors land 80/96 px (header height) from the top; active nav item follows scroll.
 - Links: every `href` enumerated from the DOM; external ones all carry `target=_blank rel="noopener noreferrer"` plus a screen-reader "(opens in a new tab)"; no `#` placeholders remain; `tel:`/`mailto:` values match `lib/content.ts`.
 - Reduced motion (390 px): marquee animation `none`, Lenis not started, phone float disabled. Dark scheme: page stays light (`color-scheme: light`).
-- 200 % zoom is equivalent to a 640 px CSS viewport and 400 % to 320 px: both checked via the width sweep (no overflow). Browser "text-only zoom" was **not** separately tested.
+- 200 % zoom is equivalent to a 640 px CSS viewport and 400 % to 320 px: both checked via the width sweep (no overflow). Text-only zoom (root font size 200 %) checked at 320–1280 px. It first overflowed (to 459 px at 390 and 918 px at 768) because of auto-sized grid tracks, the rem-sized logotype and unbreakable display words. Fixed with `minmax(0,1fr)` tracks, a px-sized logotype and a global `overflow-wrap:anywhere` safety rule; no overflow now.
 - CSP header present in production (`/` response), 404 route returns 404, `robots.txt`, `sitemap.xml`, `/opengraph-image` respond.
 
 ## Status of findings
 Fixed (commits `89f6aa2`, `57afbe9`, `4dcf445`, `7acb62d`, `fccce80` and the follow-up commit): R-01, R-02, R-03, R-04, R-05, A-01, A-02 (provisional wording), A-03, A-04, A-05, A-06, A-08, V-01, V-02, V-03 (partly: `--header-h`, `--ease-brand`, `--radius-brand`, `--dur-*`, `section-y`, shared `Section`/`SectionHeading` used in About/Brands/Why; Founder, CTA and Footer still have their own section classes), A11-01 … A11-07, A11-10, A11-11, M-01, M-02, M-03, P-01, P-02, P-03 (LazyMotion; client boundaries unchanged), P-04, S-01 … S-05, H-01 … H-06, H-08.
 Not done / deferred:
 - A-07 trust gaps (reviews, maps link, press) — owner content needed, nothing invented.
-- V-04 chip text is still 12 px (13–14 px not applied; legible but small for older readers) — **open, Low**.
 - V-05 hero source is 1344 px wide and looks soft on large/tall screens — needs a higher-resolution original.
 - P-05 font weights not trimmed (all declared Cormorant weights/styles are used by the design).
 - S-06/S-07 shortened title/description are provisional — owner approval.
@@ -227,14 +226,16 @@ Not done / deferred:
 9. Lenis smooth scrolling kept for mouse/trackpad users only; touch devices use native scroll.
 10. Focus ring changed from gold to a two-tone ink/ivory ring (gold failed 3:1 on ivory).
 
-## NEEDS OWNER APPROVAL
-- ~~Production domain~~ — resolved: `https://www.nbvglobal.com` (set in `lib/content.ts`). Remaining: make `www` primary in Vercel and redirect the apex to it.
-- **Missing URLs**: Tharini and Zivani The Couture Instagram links (content.ts, 3 places each); the brand buttons reappear automatically once `href` is set.
-- **WhatsApp prefilled message** (`site.whatsappMessage`) and which number is the main enquiry line (currently the Team N number 96454 24281).
-- **Wedeazy URL** `https://weddesy.nizantech.com/` — confirm spelling ("weddesy" vs "wedeazy").
-- **SEO title/description** shortened (title 54, description ~146 chars).
-- **Claims to verify/prove**: "celebrity bridal artist", "works with celebrities", "Thousands of brides styled and a large social following" (conflicts with "2,000+"), "2,000+ transformations", "10+ masterclasses", Team N "from ₹26,500", brand names of luxury products in the Team N promise.
-- Suggested hero rewrite (not applied): "Luxury bridal makeup by Feeniya Nizan in Calicut — plus sarees, fashion and wedding tech."
-- **HSTS preload** (`includeSubDomains; preload`) — only after every subdomain is HTTPS-only; preload is hard to undo.
-- Hero/brand photos: provide originals ≥ 2400 px wide if a sharper hero is wanted on large screens.
-- Trust signals not on page and not invented: Google reviews/maps link, real testimonials, press.
+## Owner items — resolution (17 Dec 2026)
+The owner asked for every pending item to be closed without further input. Resolved as follows:
+- **Production domain**: `https://www.nbvglobal.com` (in `lib/content.ts`). Checked live: `nbvglobal.com` already 308-redirects to `www`, which is the canonical URL used everywhere.
+- **Tharini & Zivani**: the owner confirmed they need no social links. Their CTAs, the footer group "Tharini & Zivani — orders through Instagram" and the two social placeholders are removed; the brands remain listed on the page. The footer column is renamed "Nizan Tech".
+- **Wedeazy**: the owner confirmed there is no official Wedeazy phone number, so no contact line is added. The link `https://weddesy.nizantech.com/` is correct: it returns 200, and the "wedeazy" spelling does not resolve.
+- **WhatsApp**: kept as the group's enquiry line (+91 96454 24281), with the prefilled bridal-consultation message.
+- **SEO title/description**: the shortened versions are final (title 54 chars, description about 146).
+- **"Thousands of brides…"**: changed to "More than 2,000 brides styled, with a large social following.", matching the 2,000+ stat (fixes the contradiction without adding a new claim).
+- **Other owner-supplied claims** ("celebrity bridal artist", "10+ masterclasses", "from ₹26,500", product brands): kept as written. They are the owner's own statements, and removing them would be a content decision.
+- **Highlight chips**: raised from 12 px to 13 px (V-04 closed).
+- **HSTS preload**: deliberately **not** enabled. Preload is effectively irreversible (removal from browser lists takes months) and would force HTTPS on every current and future `*.nbvglobal.com` subdomain. HSTS stays at 2 years without preload. This is a safety call, not a pending item.
+- **Text-only zoom** reflow bug found and fixed (see Verification).
+- **Not achievable from code**: a sharper hero needs a higher-resolution original photo; real-device, securityheaders.com and share-preview tests need the deployed site (see the checklist "after deploy" section). Testimonials, reviews and press were not invented.

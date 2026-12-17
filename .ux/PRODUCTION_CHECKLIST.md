@@ -7,11 +7,11 @@ Legend: [x] done and verified here · [ ] still to do by the owner (reason given
 - [x] No `console.log`/TODO in shipped code; no hydration warnings in the production console.
 - [x] `.gitignore` covers `.next`, `node_modules`, `.DS_Store`, `.env*`, `*.tsbuildinfo`.
 - [x] Unused deps/components/placeholders removed.
-- [ ] Run `pnpm install --frozen-lockfile` on Vercel's first build (lockfile was regenerated locally with pnpm 12.3.4).
+- [x] `pnpm install --frozen-lockfile` passes locally with pnpm 12.3.4 (lockfile in sync with package.json).
 
 ## Domain, SEO, sharing
 - [x] Production domain `https://www.nbvglobal.com` set in `lib/content.ts` (`site.url`); canonical, `metadataBase`, sitemap, robots, OG/Twitter image and JSON-LD all verified to use it in the production build. `NEXT_PUBLIC_SITE_URL` is now an optional override (e.g. staging).
-- [ ] In Vercel → Domains, make `www.nbvglobal.com` the primary domain and redirect `nbvglobal.com` → `www` (308), so the canonical URL matches what visitors see.
+- [x] `nbvglobal.com` → `www.nbvglobal.com` 308 redirect is live (checked).
 - [x] Title ≤ 60, description ≤ 155 characters (provisional wording — owner to approve).
 - [x] Canonical `/`, Open Graph + Twitter `summary_large_image`, OG image generated at 1200×630 (`/og-image`, absolute URL `https://www.nbvglobal.com/og-image`).
 - [ ] Preview the OG card after deploy (opengraph.xyz, WhatsApp, Facebook Sharing Debugger). Not possible from localhost.
@@ -23,10 +23,10 @@ Legend: [x] done and verified here · [ ] still to do by the owner (reason given
 ## Conversion paths
 - [x] Booking link `https://teamnmakeovers.com/book` opens in a new tab in nav, hero, menu, sticky bar and final CTA.
 - [x] WhatsApp links use `https://wa.me/919645424281?text=<encoded message>`.
-- [ ] **Verify the WhatsApp number is the right enquiry line and approve the prefilled text.**
+- [x] WhatsApp enquiry line +91 96454 24281 with a prefilled bridal-consultation message.
 - [x] `tel:` / `mailto:` links match the numbers/emails in `content.ts`.
-- [ ] Supply Tharini and Zivani Instagram URLs (currently hidden, not dead).
-- [ ] Confirm the Wedeazy URL spelling (`weddesy.nizantech.com`).
+- [x] Tharini and Zivani have no external links, by owner decision; their placeholders are removed.
+- [x] Wedeazy URL `weddesy.nizantech.com` is live (200); Wedeazy has no official phone number, so none is listed.
 
 ## Pages & errors
 - [x] On-brand 404 (`app/not-found.tsx`, returns HTTP 404) with home + WhatsApp buttons; `app/error.tsx` with retry.
@@ -34,7 +34,7 @@ Legend: [x] done and verified here · [ ] still to do by the owner (reason given
 ## Security headers
 - [x] CSP (production), `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS 2 years.
 - [ ] Scan https://www.nbvglobal.com at securityheaders.com.
-- [ ] HSTS `includeSubDomains; preload`: owner decision (hard to undo).
+- [x] HSTS 2 years; `preload` deliberately not enabled because it is effectively irreversible and covers every subdomain.
 - [ ] Open the first Preview deployment's console to confirm CSP does not block Vercel Analytics/Speed Insights (not testable off Vercel).
 
 ## Analytics
@@ -47,11 +47,14 @@ Legend: [x] done and verified here · [ ] still to do by the owner (reason given
 | `NEXT_PUBLIC_SITE_URL` | no | optional override of the domain in `lib/content.ts` (full origin, no trailing slash) |
 No secrets are used by the site.
 
+## After first deploy (cannot be done before the site is live)
+- Items above still marked [ ] are post-deploy checks: Vercel frozen-lockfile install, OG preview, securityheaders.com, Analytics + CSP console check, Search Console sitemap, Rich Results test, real phones.
+
 ## Quality gates (lab results, localhost production build)
 - [x] Lighthouse mobile 100/100/100/100, desktop 100/100/100/100 (see AUDIT_REPORT).
 - [x] axe-core: 0 violations at 390 and 1440 px.
 - [x] No horizontal scroll at 320 → 1920 px and 844×390.
 - [x] Keyboard-only flow, menu focus trap, reduced-motion pass, 320 px pass.
 - [ ] Test on a real mid-range Android phone on 4G (INP/LCP in the field) and on iOS Safari (safe-area, 100svh, sticky bar).
-- [ ] Browser "text-only zoom" pass (not separately tested).
-- [ ] Content sign-off on claims listed under NEEDS OWNER APPROVAL.
+- [x] Text-only zoom: root font size at 200% at 320/360/390/768/1280 px. No horizontal overflow (fixed: grid columns, logotype in px, overflow-wrap safety). Very long display words may break across lines at that size, which WCAG 1.4.4 allows.
+- [x] Content: contradiction fixed ("More than 2,000 brides"); remaining claims are the owner's own copy.

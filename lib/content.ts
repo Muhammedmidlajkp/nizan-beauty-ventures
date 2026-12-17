@@ -2,7 +2,6 @@
 
 // `href` is optional: a link without a destination is not rendered (no dead `#` links).
 export type Link = { label: string; href: string }
-export type OptionalLink = { label: string; href?: string }
 
 export const hasHref = <T extends { href?: string }>(l: T): l is T & { href: string } =>
   Boolean(l.href && l.href !== '#')
@@ -12,7 +11,7 @@ export const site = {
   // Production domain (canonical URL, sitemap, Open Graph, structured data)
   url: 'https://www.nbvglobal.com',
   shortName: 'NBV Global',
-  // NEEDS OWNER APPROVAL: shortened to fit search limits (title <= 60, description <= 155 chars).
+  // Search limits: title <= 60, description <= 155 characters.
   title: 'Nizan Beauty Ventures | Bridal Makeup & Fashion, Kerala',
   description:
     "Luxury bridal makeup, sarees, Indo-Western fashion and wedding tech from Feeniya Nizan's Calicut studio. Book a consultation or chat on WhatsApp.",
@@ -37,7 +36,6 @@ export const site = {
   ],
   bookingUrl: 'https://teamnmakeovers.com/book',
   whatsappNumber: '919645424281',
-  // NEEDS OWNER APPROVAL: wording of the pre-filled WhatsApp message.
   whatsappMessage: 'Hello Nizan Beauty Ventures, I would like to enquire about a bridal consultation.',
   whatsappUrl: `https://wa.me/919645424281?text=${encodeURIComponent(
     'Hello Nizan Beauty Ventures, I would like to enquire about a bridal consultation.',
@@ -139,7 +137,8 @@ export type Brand = {
   highlights: string[]
   promise?: string[]
   work?: { name: string; description: string }[]
-  cta: OptionalLink
+  /** Brands without their own website (Tharini, Zivani) have no CTA. */
+  cta?: Link
   tone: BrandTone
   dark?: boolean
   visual: BrandVisual
@@ -218,8 +217,7 @@ export const brands: Brand[] = [
     body: 'Tharini is an online saree label rooted in tradition. It focuses on Kanjeevaram silks, vintage sarees and other classic weaves, and offers customisation of sarees, blouses and handwork, so each piece fits the wearer and the occasion. Brides and families order online from anywhere.',
     highlightsLabel: 'Highlights',
     highlights: ['Kanjeevaram sarees', 'Vintage sarees', 'Custom blouses', 'Custom handwork', 'Online only'],
-    // OWNER: add the Get Tharini Instagram URL as `href` and the button will appear.
-    cta: { label: 'Shop on Instagram' },
+
     tone: 'gold',
     // REPLACE with brand photo
     visual: { type: 'image', src: '/images/tharini.webp', alt: 'Folded Kanjeevaram silk sarees in deep maroon with gold zari borders' },
@@ -232,8 +230,7 @@ export const brands: Brand[] = [
     body: 'Zivani The Couture designs Indo-Western party wear for women who want to stand out without heavy outfits. Its collections include corsets, lehengas and fusion pieces – light, minimal and still made for a celebration. Ideal for receptions, cocktail nights, sangeet and parties.',
     highlightsLabel: 'Highlights',
     highlights: ['Indo-Western collections', 'Corsets', 'Lehengas', 'Minimal party wear', 'Reception & cocktail looks'],
-    // OWNER: add the Zivani The Couture Instagram URL as `href` and the button will appear.
-    cta: { label: 'Explore Zivani' },
+
     tone: 'ivory',
     // REPLACE with brand photo
     visual: { type: 'image', src: '/images/zivani.webp', alt: 'A woman in a champagne corset top and flowing lehenga skirt against a stone backdrop' },
@@ -278,7 +275,7 @@ export const why = {
     { title: 'Personal', text: "Every look is built around the bride's face, style and story." },
     { title: 'Premium', text: 'Luxury products only, applied with Airbrush and HD techniques.' },
     { title: 'Calm', text: 'Unhurried sessions with time built in, from the trial to the wedding morning.' },
-    { title: 'Trusted', text: 'Thousands of brides styled and a large social following.' },
+    { title: 'Trusted', text: 'More than 2,000 brides styled, with a large social following.' },
     { title: 'End to end', text: 'The group covers the look, the outfit, the planning and the technology behind it.' },
   ],
   presence: {
@@ -338,21 +335,13 @@ export const contact = {
     ],
   },
   tech: {
-    title: 'Nizan Tech & Fashion',
+    title: 'Nizan Tech',
     groups: [
       {
         brand: 'Nizan Tech',
         links: [
           { label: '+91 90723 60224', href: 'tel:+919072360224' },
           { label: 'nizanmakeoversit@gmail.com', href: 'mailto:nizanmakeoversit@gmail.com' },
-        ],
-      },
-      {
-        brand: 'Tharini & Zivani — orders through Instagram',
-        links: [
-          // OWNER: add the real Instagram URLs as `href`; links without one are hidden.
-          { label: 'Get Tharini' },
-          { label: 'Zivani The Couture' },
         ],
       },
     ],
@@ -365,9 +354,6 @@ export const contact = {
       { label: 'Instagram — @feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
       { label: 'Facebook — /nizanmakeover', href: 'https://www.facebook.com/nizanmakeover' },
       { label: 'YouTube — @nizanmakeovers', href: 'https://www.youtube.com/@nizanmakeovers' },
-      // OWNER: add the real Instagram URLs as `href`; links without one are hidden.
-      { label: 'Get Tharini' },
-      { label: 'Zivani The Couture' },
     ],
   },
   legal:

@@ -12,9 +12,10 @@ import { useLenis } from './smooth-scroll'
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
-    <a href="#top" onClick={onClick} className="flex flex-col items-start leading-none">
-      <span className="font-serif text-2xl font-normal tracking-[0.28em] md:text-[1.7rem]">NIZAN</span>
-      <span className="mt-1 text-[0.6rem] font-semibold tracking-[0.42em]">BEAUTY VENTURES</span>
+    <a href="#top" onClick={onClick} className="flex min-h-11 flex-col items-start justify-center leading-none">
+      {/* Logotype: fixed px sizes so it keeps its proportions under text zoom (logos are exempt from WCAG 1.4.4) */}
+      <span className="font-serif text-[24px] font-normal tracking-[0.28em] md:text-[27px]">NIZAN</span>
+      <span className="mt-1 text-[10px] font-semibold tracking-[0.42em]">BEAUTY VENTURES</span>
     </a>
   )
 }

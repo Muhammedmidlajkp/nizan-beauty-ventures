@@ -21,7 +21,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     const instance = new Lenis({
       duration: 1.1,
       easing: (t) => 1 - Math.pow(1 - t, 4),
-      anchors: { offset: -88 },
+      anchors: true,
       autoRaf: true,
     })
     lenis.current = instance

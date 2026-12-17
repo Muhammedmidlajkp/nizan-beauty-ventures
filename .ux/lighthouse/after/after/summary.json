@@ -1,0 +1,36 @@
+{
+ "mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "LCP": "0.9 s",
+  "CLS": "0",
+  "TBT": "20 ms",
+  "FCP": "0.9 s",
+  "SI": "1.1 s",
+  "failed": [
+   "unused-javascript(0.5) Est savings of 82 KiB",
+   "legacy-javascript-insight(0.5) Est savings of 14 KiB",
+   "network-dependency-tree-insight(0) ",
+   "render-blocking-insight(0) Est savings of 130 ms"
+  ]
+ },
+ "desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "LCP": "0.2 s",
+  "CLS": "0",
+  "TBT": "0 ms",
+  "FCP": "0.2 s",
+  "SI": "0.2 s",
+  "failed": [
+   "unused-javascript(0.5) Est savings of 80 KiB",
+   "legacy-javascript-insight(0.5) Est savings of 14 KiB",
+   "network-dependency-tree-insight(0) ",
+   "render-blocking-insight(0.5) "
+  ]
+ }
+}

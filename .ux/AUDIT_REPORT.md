@@ -161,3 +161,79 @@ Columns: ID | Category | Severity | Location | Evidence | Problem → impact | F
 | 7 | `chore: strict build, ESLint, 404/error, CSP headers, cleanup` | H-* | M |
 
 (Status of each row is updated below as fixes land.)
+
+---
+
+# Results (after fixes)
+
+Evidence: `.ux/screenshots/after/`, `.ux/lighthouse/after/` (JSON + `axe.json`). Same method and machine as the "before" run.
+
+## Before / after Lighthouse (production build on localhost, headless Chrome)
+| | Perf | A11y | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Mobile before (simulated slow 4G, 4× CPU) | 90 | 96 | 96 | 100 | 0.9 s | 0 | 400 ms |
+| **Mobile after** | **100** | **100** | **100** | **100** | 0.9 s | 0 | 20 ms |
+| Desktop before | 92 | 96 | 96 | 100 | 0.2 s | 0 | 230 ms |
+| **Desktop after** | **100** | **100** | **100** | **100** | 0.2 s | 0 | 0 ms |
+
+axe-core (WCAG 2.0/2.1/2.2 A+AA + best-practice, 390 and 1440 px): before 3 violation types (aria-prohibited-attr, color-contrast, label-content-name-mismatch); **after 0**.
+Caveat: scores are lab numbers on localhost. Re-run PageSpeed Insights on the deployed URL; field LCP/INP on real Android phones is not measured here.
+
+## Image size savings (source files in `public/images`)
+| File | PNG before | WebP after |
+|---|---|---|
+| hero-bride | 2.01 MB | see total |
+| cta-jewellery | 2.49 MB | |
+| founder | 1.69 MB | |
+| nizan-makeovers | 2.36 MB | |
+| team-n | 2.36 MB | |
+| tharini | 2.33 MB | |
+| zivani | 1.78 MB | |
+| **Total** | **15.0 MB** | **1.15 MB (−92 %)** (WebP q90; `next/image` additionally serves AVIF/WebP at the requested width) |
+
+## Verification performed
+- `pnpm lint` (ESLint, next config): 0 errors, 0 warnings. `npx tsc --noEmit`: clean. `pnpm build`: clean, strict types (ignoreBuildErrors removed).
+- Horizontal overflow (`scrollWidth > innerWidth`) at 320, 360, 390, 414, 768, 834, 1024, 1280, 1440, 1920 and 844×390: none (before: 320–414 and 1024 overflowed).
+- Console in production build: 0 errors/warnings, 0 failed requests (before: Vercel insights 404 when not on Vercel; now `<Analytics/>` renders only when `VERCEL` is set).
+- Touch targets at 390: no interactive element under 44 px (before: 24).
+- Keyboard: skip link is first tab stop; menu moves focus in, traps Tab, closes on Esc/link click, restores focus to the toggle, locks scroll and makes the page `inert`; marquee pause works (`animation-play-state: paused`); header anchors land 80/96 px (header height) from the top; active nav item follows scroll.
+- Links: every `href` enumerated from the DOM; external ones all carry `target=_blank rel="noopener noreferrer"` plus a screen-reader "(opens in a new tab)"; no `#` placeholders remain; `tel:`/`mailto:` values match `lib/content.ts`.
+- Reduced motion (390 px): marquee animation `none`, Lenis not started, phone float disabled. Dark scheme: page stays light (`color-scheme: light`).
+- 200 % zoom is equivalent to a 640 px CSS viewport and 400 % to 320 px: both checked via the width sweep (no overflow). Browser "text-only zoom" was **not** separately tested.
+- CSP header present in production (`/` response), 404 route returns 404, `robots.txt`, `sitemap.xml`, `/opengraph-image` respond.
+
+## Status of findings
+Fixed (commits `89f6aa2`, `57afbe9`, `4dcf445`, `7acb62d`, `fccce80` and the follow-up commit): R-01, R-02, R-03, R-04, R-05, A-01, A-02 (provisional wording), A-03, A-04, A-05, A-06, A-08, V-01, V-02, V-03 (partly: `--header-h`, `--ease-brand`, `--radius-brand`, `--dur-*`, `section-y`, shared `Section`/`SectionHeading` used in About/Brands/Why; Founder, CTA and Footer still have their own section classes), A11-01 … A11-07, A11-10, A11-11, M-01, M-02, M-03, P-01, P-02, P-03 (LazyMotion; client boundaries unchanged), P-04, S-01 … S-05, H-01 … H-06, H-08.
+Not done / deferred:
+- A-07 trust gaps (reviews, maps link, press) — owner content needed, nothing invented.
+- V-04 chip text is still 12 px (13–14 px not applied; legible but small for older readers) — **open, Low**.
+- V-05 hero source is 1344 px wide and looks soft on large/tall screens — needs a higher-resolution original.
+- P-05 font weights not trimmed (all declared Cormorant weights/styles are used by the design).
+- S-06/S-07 shortened title/description are provisional — owner approval.
+- H-07 the npm lockfile was removed in favour of `pnpm-lock.yaml` (see decisions).
+- Unused-JS (~80 KiB) and "legacy JS" Lighthouse hints remain; they come from framework/runtime chunks and no longer affect the score.
+- CSP + Vercel Analytics was **not** exercised live (Analytics is off outside Vercel). Check the console on the first Preview deployment.
+
+## Decisions log
+1. Git: repo did not exist; baseline `6acf38a`, work on `ux-audit-fixes`. `.DS_Store` excluded from baseline and ignored.
+2. pnpm is not installed on this machine; used `npx pnpm@12.3.4` (the version in `packageManager`) so `pnpm-lock.yaml` stays authoritative. Removed `package-lock.json` (recoverable from git) because two lockfiles would diverge and Vercel installs from the pnpm one.
+3. New devDependencies: `eslint`, `eslint-config-next` (required for lint; justified, dev-only). Removed unused `shadcn`, `@base-ui/react`, `class-variance-authority`, `tw-animate-css`, `components/ui/button.tsx`, `components.json` after grepping for usage and comparing builds.
+4. CTA wording standardised to "Book a consultation" (nav, hero, menu, sticky bar); the final section keeps "Check availability" because it is date-led. Hero now has Book (primary), WhatsApp (secondary), Explore brands (tertiary link); the former primary "Explore our brands" was demoted because conversion is the goal.
+5. Brand/Tharini/Zivani links with no URL are hidden rather than pointing at `#`. Their Instagram URLs must be supplied (see list).
+6. `priceRange: '₹₹₹'` removed from JSON-LD (unsupported claim).
+7. HSTS left at `max-age=63072000` (no preload) pending owner approval. CSP is production-only to avoid breaking `next dev`.
+8. Gold text colour (`--gold-deep`) darkened from 72 % to 58 % gold mix — the smallest change that passes 4.5:1 on all section tones (axe confirms). Brand palette otherwise untouched.
+9. Lenis smooth scrolling kept for mouse/trackpad users only; touch devices use native scroll.
+10. Focus ring changed from gold to a two-tone ink/ivory ring (gold failed 3:1 on ivory).
+
+## NEEDS OWNER APPROVAL
+- **Production domain**: set `NEXT_PUBLIC_SITE_URL` in Vercel (sitemap/OG/canonical/JSON-LD use it).
+- **Missing URLs**: Tharini and Zivani The Couture Instagram links (content.ts, 3 places each); the brand buttons reappear automatically once `href` is set.
+- **WhatsApp prefilled message** (`site.whatsappMessage`) and which number is the main enquiry line (currently the Team N number 96454 24281).
+- **Wedeazy URL** `https://weddesy.nizantech.com/` — confirm spelling ("weddesy" vs "wedeazy").
+- **SEO title/description** shortened (title 54, description ~146 chars).
+- **Claims to verify/prove**: "celebrity bridal artist", "works with celebrities", "Thousands of brides styled and a large social following" (conflicts with "2,000+"), "2,000+ transformations", "10+ masterclasses", Team N "from ₹26,500", brand names of luxury products in the Team N promise.
+- Suggested hero rewrite (not applied): "Luxury bridal makeup by Feeniya Nizan in Calicut — plus sarees, fashion and wedding tech."
+- **HSTS preload** (`includeSubDomains; preload`) — only after every subdomain is HTTPS-only; preload is hard to undo.
+- Hero/brand photos: provide originals ≥ 2400 px wide if a sharper hero is wanted on large screens.
+- Trust signals not on page and not invented: Google reviews/maps link, real testimonials, press.

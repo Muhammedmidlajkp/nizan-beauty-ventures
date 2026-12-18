@@ -25,7 +25,7 @@ Legend: [x] done and verified here · [ ] still to do by the owner (reason given
 - [x] WhatsApp links use `https://wa.me/919645424281?text=<encoded message>`.
 - [x] WhatsApp enquiry line +91 96454 24281 with a prefilled bridal-consultation message.
 - [x] `tel:` / `mailto:` links match the numbers/emails in `content.ts`.
-- [x] Tharini and Zivani have no external links, by owner decision; their placeholders are removed.
+- [x] Taarini and Zevaani have no external links, by owner decision; their placeholders are removed.
 - [x] Wedeazy URL `weddesy.nizantech.com` is live (200); Wedeazy has no official phone number, so none is listed.
 
 ## Pages & errors

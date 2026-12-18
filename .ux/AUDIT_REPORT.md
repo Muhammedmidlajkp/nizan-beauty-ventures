@@ -28,7 +28,7 @@ Lighthouse before (prod build, localhost): Mobile Perf 90 / A11y 96 / BP 96 / SE
 5. **A-02** Mobile menu is declared `aria-modal` but does not trap or restore focus.
 6. **A-03** Marquee has no pause control (WCAG 2.2.2) and decorative stroked text.
 7. **A-04** Contrast failures (gold-deep 4.13:1 on stone/blush tones) and invalid `aria-label` on spans (axe: serious).
-8. **L-01** Four CTAs/links point to `#` (Tharini, Zivani, footer + social). Dead links erode trust.
+8. **L-01** Four CTAs/links point to `#` (Taarini, Zevaani, footer + social). Dead links erode trust.
 9. **H-01** `typescript.ignoreBuildErrors: true`, no lint config, no `not-found`/`error` pages, `generator: 'v0.app'`.
 10. **S-01** `metadataBase` falls back to `http://localhost:3000`; OG image is a 2 MB PNG declared as 1344×756 (not 1200×630); no robots/sitemap.
 
@@ -41,7 +41,7 @@ Lighthouse before (prod build, localhost): Mobile Perf 90 / A11y 96 / BP 96 / SE
 | 2 | Stats | proof | 2,000+ / 10+ / 10+ / Worldwide | – | – |
 | 3 | Marquee | brand names | (aria-hidden) | – | – |
 | 4 | About `#about` | story | "One vision, six ventures" (h2 sr-only + `<p>` visual) | – | – |
-| 5 | Brands `#brands` | explore | "Our brands" | per brand: Nizan Makeovers, Team N, Wedeazy, Tharini (`#`), Zivani (`#`), Nizan Tech | 4 photos with descriptive alt; phone/tech are CSS art (`role=img` / aria-hidden) |
+| 5 | Brands `#brands` | explore | "Our brands" | per brand: Nizan Makeovers, Team N, Wedeazy, Taarini (`#`), Zevaani (`#`), Nizan Tech | 4 photos with descriptive alt; phone/tech are CSS art (`role=img` / aria-hidden) |
 | 6 | Founder `#founder` | trust | "Meet the founder" | Instagram @feeniya_nizan_ | founder.png: "Portrait of founder Feeniya Nizan holding a makeup brush" |
 | 7 | Why | trust | "Why brides and families choose us" | – | – |
 | 8 | CTA | conversion | "Let's create your day together" | "Check availability" → booking; "Chat on WhatsApp" → `wa.me/919645424281` (no prefilled text) | cta-jewellery.png: "A bride's hennaed hands…" |
@@ -55,7 +55,7 @@ Columns: ID | Category | Severity | Location | Evidence | Problem → impact | F
 |---|---|---|---|---|---|
 | A-01 | High | hero.tsx, navbar.tsx, whole page; all widths | WhatsApp, the channel most Kerala families use, appears only in the last section. No sticky CTA on mobile. | Add accessible floating WhatsApp button (safe-area aware, hides near footer-free overlap), WhatsApp link in mobile menu, prefilled `?text=`. | Open |
 | A-02 | Medium | content.ts `site.whatsappUrl` | `wa.me` link has no prefilled message → user lands on an empty chat. | Encode a prefilled enquiry message in content.ts. | Fixed |
-| A-03 | High | content.ts L180,194,301,302,316,317 | Six `href: '#'` placeholders (Tharini/Zivani). Clicking jumps to top. | Cannot invent URLs. Render these as non-links ("Orders via Instagram – link coming") or hide until set; list in owner-approval. | Open |
+| A-03 | High | content.ts L180,194,301,302,316,317 | Six `href: '#'` placeholders (Taarini/Zevaani). Clicking jumps to top. | Cannot invent URLs. Render these as non-links ("Orders via Instagram – link coming") or hide until set; list in owner-approval. | Open |
 | A-04 | Medium | navbar.tsx | Booking CTA hidden below `md`; mobile only has it inside the menu. | Keep it in the menu and add the sticky bar (A-01). | Open |
 | A-05 | Medium | navbar.tsx | No active-section highlight; anchors rely on Lenis `anchors:true` with fixed header offset not set → heading can sit under the 80–96 px header. | `scroll-margin-top` on sections + active-link state via IntersectionObserver. | Open |
 | A-06 | Low | links.tsx / footer | External links open a new tab with no hint for screen readers. | Add visually hidden "(opens in a new tab)". | Open |
@@ -187,8 +187,8 @@ Caveat: scores are lab numbers on localhost. Re-run PageSpeed Insights on the de
 | founder | 1.69 MB | |
 | nizan-makeovers | 2.36 MB | |
 | team-n | 2.36 MB | |
-| tharini | 2.33 MB | |
-| zivani | 1.78 MB | |
+| taarini | 2.33 MB | |
+| zevaani | 1.78 MB | |
 | **Total** | **15.0 MB** | **1.15 MB (−92 %)** (WebP q90; `next/image` additionally serves AVIF/WebP at the requested width) |
 
 ## Verification performed
@@ -219,7 +219,7 @@ Not done / deferred:
 2. pnpm is not installed on this machine; used `npx pnpm@12.3.4` (the version in `packageManager`) so `pnpm-lock.yaml` stays authoritative. Removed `package-lock.json` (recoverable from git) because two lockfiles would diverge and Vercel installs from the pnpm one.
 3. New devDependencies: `eslint`, `eslint-config-next` (required for lint; justified, dev-only). Removed unused `shadcn`, `@base-ui/react`, `class-variance-authority`, `tw-animate-css`, `components/ui/button.tsx`, `components.json` after grepping for usage and comparing builds.
 4. CTA wording standardised to "Book a consultation" (nav, hero, menu, sticky bar); the final section keeps "Check availability" because it is date-led. Hero now has Book (primary), WhatsApp (secondary), Explore brands (tertiary link); the former primary "Explore our brands" was demoted because conversion is the goal.
-5. Brand/Tharini/Zivani links with no URL are hidden rather than pointing at `#`. Their Instagram URLs must be supplied (see list).
+5. Brand/Taarini/Zevaani links with no URL are hidden rather than pointing at `#`. Their Instagram URLs must be supplied (see list).
 6. `priceRange: '₹₹₹'` removed from JSON-LD (unsupported claim).
 7. HSTS left at `max-age=63072000` (no preload) pending owner approval. CSP is production-only to avoid breaking `next dev`.
 8. Gold text colour (`--gold-deep`) darkened from 72 % to 58 % gold mix — the smallest change that passes 4.5:1 on all section tones (axe confirms). Brand palette otherwise untouched.
@@ -229,7 +229,7 @@ Not done / deferred:
 ## Owner items — resolution (17 Dec 2026)
 The owner asked for every pending item to be closed without further input. Resolved as follows:
 - **Production domain**: `https://www.nbvglobal.com` (in `lib/content.ts`). Checked live: `nbvglobal.com` already 308-redirects to `www`, which is the canonical URL used everywhere.
-- **Tharini & Zivani**: the owner confirmed they need no social links. Their CTAs, the footer group "Tharini & Zivani — orders through Instagram" and the two social placeholders are removed; the brands remain listed on the page. The footer column is renamed "Nizan Tech".
+- **Taarini & Zevaani**: the owner confirmed they need no social links. Their CTAs, the footer group "Taarini & Zevaani — orders through Instagram" and the two social placeholders are removed; the brands remain listed on the page. The footer column is renamed "Nizan Tech".
 - **Wedeazy**: the owner confirmed there is no official Wedeazy phone number, so no contact line is added. The link `https://weddesy.nizantech.com/` is correct: it returns 200, and the "wedeazy" spelling does not resolve.
 - **WhatsApp**: kept as the group's enquiry line (+91 96454 24281), with the prefilled bridal-consultation message.
 - **SEO title/description**: the shortened versions are final (title 54 chars, description about 146).

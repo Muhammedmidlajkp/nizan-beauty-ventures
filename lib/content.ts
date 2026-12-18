@@ -26,10 +26,10 @@ export const site = {
     'Team N Makeovers',
     'Wedeazy',
     'AI wedding planner',
-    'Tharini',
+    'Taarini',
     'Kanjeevaram sarees online',
     'custom blouse',
-    'Zivani The Couture',
+    'Zevaani The Couture',
     'Indo-Western party wear',
     'Nizan Tech',
     'web and app development Calicut',
@@ -99,17 +99,17 @@ export const stats: Stat[] = [
 
 export type MarqueeItem = {
   name: string
-  /** Brand logo (transparent, one colour). `scale` balances wide wordmarks against stacked marks. */
+  /** Brand logo (transparent background, original colours). `scale` balances wide wordmarks against stacked marks. */
   logo?: { src: string; width: number; height: number; scale: number }
 }
 
 // Brands without a logo file yet are shown as text. Add `logo` to switch them over.
 export const marquee: MarqueeItem[] = [
-  { name: 'Nizan Makeovers', logo: { src: '/images/logos/nizan-makeovers.png', width: 273, height: 240, scale: 1 } },
-  { name: 'Team N Makeovers', logo: { src: '/images/logos/team-n-makeovers.png', width: 240, height: 240, scale: 1 } },
+  { name: 'Nizan Makeovers', logo: { src: '/images/logos/nizan-makeovers-color.png', width: 272, height: 240, scale: 1 } },
+  { name: 'Team N Makeovers', logo: { src: '/images/logos/team-n-makeovers-color.png', width: 240, height: 240, scale: 1 } },
   { name: 'Wedeazy' },
-  { name: 'Tharini', logo: { src: '/images/logos/taarini.png', width: 774, height: 240, scale: 0.62 } },
-  { name: 'Zivani The Couture', logo: { src: '/images/logos/zevaani.png', width: 1035, height: 240, scale: 0.68 } },
+  { name: 'Taarini', logo: { src: '/images/logos/taarini-color.png', width: 774, height: 240, scale: 0.62 } },
+  { name: 'Zevaani The Couture', logo: { src: '/images/logos/zevaani-color.png', width: 1037, height: 240, scale: 0.68 } },
   { name: 'Nizan Tech' },
 ]
 
@@ -117,12 +117,12 @@ export const about = {
   eyebrow: 'The Group',
   heading: ['One vision,', 'six ventures'],
   body: [
-    'Nizan Beauty Ventures grew out of one belief: every bride should feel like the most confident and beautiful version of herself. It started with a single makeup studio in Calicut. Today the family covers three areas: beauty (Nizan Makeovers and Team N Makeovers), fashion (Tharini sarees and Zivani The Couture) and technology (Nizan Tech and its wedding-planning app, Wedeazy).',
+    'Nizan Beauty Ventures grew out of one belief: every bride should feel like the most confident and beautiful version of herself. It started with a single makeup studio in Calicut. Today the family covers three areas: beauty (Nizan Makeovers and Team N Makeovers), fashion (Taarini sarees and Zevaani The Couture) and technology (Nizan Tech and its wedding-planning app, Wedeazy).',
     'Each brand has its own focus. All of them share the same standards: premium products, careful attention to detail, and a calm, personal experience from the first enquiry to the wedding day.',
   ],
   pillars: [
     { index: '01', title: 'Beauty', brands: ['Nizan Makeovers', 'Team N Makeovers'] },
-    { index: '02', title: 'Fashion', brands: ['Tharini', 'Zivani The Couture'] },
+    { index: '02', title: 'Fashion', brands: ['Taarini', 'Zevaani The Couture'] },
     { index: '03', title: 'Technology', brands: ['Nizan Tech', 'Wedeazy'] },
   ],
 }
@@ -144,7 +144,7 @@ export type Brand = {
   highlights: string[]
   promise?: string[]
   work?: { name: string; description: string }[]
-  /** Brands without their own website (Tharini, Zivani) have no CTA. */
+  /** Brands without their own website (Taarini, Zevaani) have no CTA. */
   cta?: Link
   tone: BrandTone
   dark?: boolean
@@ -217,30 +217,30 @@ export const brands: Brand[] = [
     visual: { type: 'phone' },
   },
   {
-    slug: 'tharini',
+    slug: 'taarini',
     index: '04',
-    name: 'Tharini',
+    name: 'Taarini',
     tagline: 'Tradition, woven to your measure.',
-    body: 'Tharini is an online saree label rooted in tradition. It focuses on Kanjeevaram silks, vintage sarees and other classic weaves, and offers customisation of sarees, blouses and handwork, so each piece fits the wearer and the occasion. Brides and families order online from anywhere.',
+    body: 'Taarini is an online saree label rooted in tradition. It focuses on Kanjeevaram silks, vintage sarees and other classic weaves, and offers customisation of sarees, blouses and handwork, so each piece fits the wearer and the occasion. Brides and families order online from anywhere.',
     highlightsLabel: 'Highlights',
     highlights: ['Kanjeevaram sarees', 'Vintage sarees', 'Custom blouses', 'Custom handwork', 'Online only'],
 
     tone: 'gold',
     // REPLACE with brand photo
-    visual: { type: 'image', src: '/images/tharini.webp', alt: 'Folded Kanjeevaram silk sarees in deep maroon with gold zari borders' },
+    visual: { type: 'image', src: '/images/taarini.webp', alt: 'Folded Kanjeevaram silk sarees in deep maroon with gold zari borders' },
   },
   {
-    slug: 'zivani-the-couture',
+    slug: 'zevaani-the-couture',
     index: '05',
-    name: 'Zivani The Couture',
+    name: 'Zevaani The Couture',
     tagline: 'Party-ready, beautifully minimal.',
-    body: 'Zivani The Couture designs Indo-Western party wear for women who want to stand out without heavy outfits. Its collections include corsets, lehengas and fusion pieces – light, minimal and still made for a celebration. Ideal for receptions, cocktail nights, sangeet and parties.',
+    body: 'Zevaani The Couture designs Indo-Western party wear for women who want to stand out without heavy outfits. Its collections include corsets, lehengas and fusion pieces – light, minimal and still made for a celebration. Ideal for receptions, cocktail nights, sangeet and parties.',
     highlightsLabel: 'Highlights',
     highlights: ['Indo-Western collections', 'Corsets', 'Lehengas', 'Minimal party wear', 'Reception & cocktail looks'],
 
     tone: 'ivory',
     // REPLACE with brand photo
-    visual: { type: 'image', src: '/images/zivani.webp', alt: 'A woman in a champagne corset top and flowing lehenga skirt against a stone backdrop' },
+    visual: { type: 'image', src: '/images/zevaani.webp', alt: 'A woman in a champagne corset top and flowing lehenga skirt against a stone backdrop' },
   },
   {
     slug: 'nizan-tech',
@@ -364,7 +364,7 @@ export const contact = {
     ],
   },
   legal:
-    '© 2026 Nizan Beauty Ventures. Nizan Makeovers · Team N Makeovers · Tharini · Zivani The Couture · Nizan Tech · Wedeazy.',
+    '© 2026 Nizan Beauty Ventures. Nizan Makeovers · Team N Makeovers · Taarini · Zevaani The Couture · Nizan Tech · Wedeazy.',
 }
 
 export const notFound = {

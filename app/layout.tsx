@@ -1,27 +1,31 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Manrope } from 'next/font/google'
+import localFont from 'next/font/local'
 import { brands, contact, hasHref, site } from '@/lib/content'
 import { siteUrl } from '@/lib/site-url'
 import './globals.css'
 
-// Cormorant is used at 300 (headlines) and 400 (wordmark, numerals, taglines), upright and italic.
-// All its faces are laid out on first render, so they all stay preloaded: with preload off, the browser
-// still fetches them before first paint, only one round trip later (measured: FCP +300 ms on Lighthouse mobile).
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
+// Self-hosted subsets of the Google Fonts variable fonts, cut to the weights and characters the site uses
+// (~81 KB in 3 files instead of ~117 KB in 4). Rebuild with scripts/subset-fonts.py when the copy changes.
+// All faces stay preloaded: every one of them is laid out on first render, so the browser fetches them before
+// first paint anyway, and without the preload it only starts a round trip later.
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-garamond.woff2', weight: '300 400', style: 'normal' },
+    { path: './fonts/cormorant-garamond-italic.woff2', weight: '300 400', style: 'italic' },
+  ],
   variable: '--font-cormorant',
   display: 'swap',
-  adjustFontFallback: true,
+  adjustFontFallback: 'Times New Roman',
 })
 
-const manrope = Manrope({
-  subsets: ['latin'],
+const manrope = localFont({
+  src: './fonts/manrope.woff2',
+  weight: '400 600',
+  style: 'normal',
   variable: '--font-manrope',
   display: 'swap',
-  adjustFontFallback: true,
+  adjustFontFallback: 'Arial',
 })
 
 export const metadata: Metadata = {

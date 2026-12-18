@@ -13,7 +13,7 @@ import { TechVisual, WedeazyPhone } from './brand-visuals'
 
 function BrandVisual({ brand }: { brand: Brand }) {
   if (brand.visual.type === 'phone') return <WedeazyPhone screen={brand.visual.screen} />
-  if (brand.visual.type === 'tech') return <TechVisual />
+  if (brand.visual.type === 'tech') return <TechVisual work={brand.work ?? []} />
   return (
     <ImageReveal className="aspect-[4/5] w-full bg-stone">
       <Parallax amount={7}>
@@ -44,12 +44,18 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
           : 'border-t border-border first:border-t-0',
       )}
     >
-      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10 xl:gap-16">
-        <div className={cn('min-w-0', reverse && 'md:order-2')}>
+      <div
+        className={cn(
+          'grid items-center gap-10 xl:gap-16',
+          // The Nizan Tech showcase needs width: stack it under the text until there is room side by side
+          dark ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10',
+        )}
+      >
+        <div className={cn('min-w-0', dark ? 'order-2' : reverse && 'md:order-2')}>
           <BrandVisual brand={brand} />
         </div>
 
-        <div className={cn('flex min-w-0 flex-col', reverse && 'md:order-1')}>
+        <div className={cn('flex min-w-0 flex-col', dark ? 'order-1' : reverse && 'md:order-1')}>
           <Reveal>
             <div className="flex items-center gap-4">
               <span className={cn('font-serif text-lg', dark ? 'text-gold' : 'text-gold-deep')}>{brand.index}</span>
@@ -103,21 +109,6 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
                   </li>
                 ))}
               </ul>
-            </Reveal>
-          )}
-
-          {brand.work && (
-            <Reveal delay={0.25} className="mt-8">
-              <p className="eyebrow">{ui.workLabel}</p>
-              <ol className="mt-4 flex flex-col">
-                {brand.work.map((w, i) => (
-                  <li key={w.name} className="grid grid-cols-[2rem_1fr] gap-x-2 border-t border-ivory/15 py-3 sm:grid-cols-[2rem_9rem_1fr]">
-                    <span className="font-serif text-gold">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="font-serif text-lg leading-tight">{w.name}</span>
-                    <span className="col-start-2 text-sm leading-relaxed text-ivory/65 sm:col-start-3">{w.description}</span>
-                  </li>
-                ))}
-              </ol>
             </Reveal>
           )}
 

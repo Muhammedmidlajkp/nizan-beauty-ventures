@@ -63,7 +63,8 @@ export const ui = {
   whatsappAria: 'Chat on WhatsApp',
   stickyLabel: 'Quick contact',
   promiseLabel: 'Our promise',
-  workLabel: 'Selected work',
+  techWindowUrl: 'nizantech.com',
+  techWindowLabel: "Products we've built",
 }
 
 export const nav: Link[] = [
@@ -135,6 +136,8 @@ export type BrandVisual =
   | { type: 'phone'; screen: { src: string; alt: string } }
   | { type: 'tech' }
 
+export type WorkIcon = 'fleet' | 'timebox' | 'booking' | 'erp' | 'face'
+
 export type Brand = {
   slug: string
   index: string
@@ -144,7 +147,7 @@ export type Brand = {
   highlightsLabel: string
   highlights: string[]
   promise?: string[]
-  work?: { name: string; description: string }[]
+  work?: { name: string; description: string; icon: WorkIcon }[]
   /** Brands without their own website (Taarini, Zevaani) have no CTA. */
   cta?: Link
   tone: BrandTone
@@ -259,11 +262,11 @@ export const brands: Brand[] = [
     highlightsLabel: 'Services',
     highlights: ['Web development', 'UI/UX design', 'Brand identity', 'Mobile apps (iOS & Android)', 'AI automation', 'AI agents'],
     work: [
-      { name: 'Nizan Fleet', description: 'Fleet management and tracking' },
-      { name: 'Nizan Timebox', description: 'Time and task tracking' },
-      { name: 'Nizan Makeovers', description: 'Booking platform' },
-      { name: 'Nizan ERP', description: 'Enterprise resource planning and CRM' },
-      { name: 'Nizan Face Login', description: 'Facial-recognition sign-in' },
+      { name: 'Nizan Fleet', description: 'Fleet management and tracking', icon: 'fleet' },
+      { name: 'Nizan Timebox', description: 'Time and task tracking', icon: 'timebox' },
+      { name: 'Nizan Makeovers', description: 'Booking platform', icon: 'booking' },
+      { name: 'Nizan ERP', description: 'Enterprise resource planning and CRM', icon: 'erp' },
+      { name: 'Nizan Face Login', description: 'Facial-recognition sign-in', icon: 'face' },
     ],
     cta: { label: "Let's talk", href: 'https://nizantech.com/' },
     tone: 'stone',

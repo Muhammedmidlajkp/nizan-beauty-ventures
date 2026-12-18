@@ -3,7 +3,9 @@
 import { useReducedMotion } from 'framer-motion'
 import * as m from 'framer-motion/m'
 import Image from 'next/image'
-import { ImageReveal } from './motion'
+import { CalendarHeart, LayoutGrid, ScanFace, Timer, Truck, type LucideIcon } from 'lucide-react'
+import { ui, type WorkIcon } from '@/lib/content'
+import { ImageReveal, Reveal } from './motion'
 
 export function WedeazyPhone({ screen }: { screen: { src: string; alt: string } }) {
   const reduce = useReducedMotion()
@@ -32,27 +34,57 @@ export function WedeazyPhone({ screen }: { screen: { src: string; alt: string } 
   )
 }
 
-export function TechVisual() {
+const workIcons: Record<WorkIcon, LucideIcon> = {
+  fleet: Truck,
+  timebox: Timer,
+  booking: CalendarHeart,
+  erp: LayoutGrid,
+  face: ScanFace,
+}
+
+/** Nizan Tech: a "studio" browser window showcasing the products the agency has built. */
+export function TechVisual({ work }: { work: { name: string; description: string; icon: WorkIcon }[] }) {
   return (
-    <ImageReveal className="aspect-[4/5] w-full border border-ivory/10 bg-ink">
-      <div aria-hidden="true" className="absolute inset-0 bg-ink">
-        <div className="absolute inset-0 tech-grid" />
-        <div className="absolute inset-0 tech-glow" />
-        <svg viewBox="0 0 400 500" className="absolute inset-0 size-full" fill="none">
-          <g className="origin-[62%_42%] animate-spin-slow" style={{ transformBox: 'view-box' }}>
-            <circle cx="248" cy="210" r="150" stroke="var(--gold)" strokeOpacity="0.45" strokeWidth="0.75" strokeDasharray="2 6" />
-          </g>
-          <circle cx="248" cy="210" r="96" stroke="var(--ivory)" strokeOpacity="0.18" strokeWidth="0.75" />
-          <circle cx="248" cy="210" r="40" stroke="var(--gold)" strokeOpacity="0.7" strokeWidth="0.75" />
-          <circle cx="248" cy="210" r="3" fill="var(--gold)" />
-          <line x1="0" y1="210" x2="400" y2="210" stroke="var(--ivory)" strokeOpacity="0.12" strokeWidth="0.75" />
-          <line x1="248" y1="0" x2="248" y2="500" stroke="var(--ivory)" strokeOpacity="0.12" strokeWidth="0.75" />
-        </svg>
-        <div className="absolute inset-x-6 bottom-6 flex items-end justify-between text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-ivory/60 md:inset-x-8 md:bottom-8">
-          <span>Nizan / Tech</span>
-          <span>06 — Studio</span>
+    <Reveal className="relative overflow-hidden rounded-[2px] border border-ivory/10 bg-ink px-4 py-8 sm:px-8 md:px-5 md:py-12 xl:px-10">
+      <div aria-hidden="true" className="absolute inset-0 tech-grid opacity-60" />
+      <div aria-hidden="true" className="absolute inset-0 tech-glow" />
+
+      <div className="relative overflow-hidden rounded-xl border border-ivory/12 bg-[color-mix(in_oklab,var(--ink)_94%,var(--ivory))] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
+        <div aria-hidden="true" className="flex items-center gap-3 border-b border-ivory/10 px-4 py-3">
+          <span className="flex gap-1.5">
+            <span className="size-2.5 rounded-full bg-ivory/20" />
+            <span className="size-2.5 rounded-full bg-ivory/20" />
+            <span className="size-2.5 rounded-full bg-gold/70" />
+          </span>
+          <span className="mx-auto rounded-full bg-ivory/[0.06] px-4 py-1 text-[0.7rem] tracking-wide text-ivory/60">
+            {ui.techWindowUrl}
+          </span>
+          <span className="w-[42px]" />
+        </div>
+
+        <div className="p-4 sm:p-6">
+          <p className="eyebrow">{ui.techWindowLabel}</p>
+          <ol className="mt-4 flex flex-col gap-2">
+            {work.map((w) => {
+              const Icon = workIcons[w.icon]
+              return (
+                <li
+                  key={w.name}
+                  className="flex items-center gap-3.5 rounded-lg border border-ivory/10 bg-ivory/[0.03] px-3.5 py-3"
+                >
+                  <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-md bg-gold/12 text-gold ring-1 ring-gold/25">
+                    <Icon strokeWidth={1.4} className="size-[18px]" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-serif text-lg leading-tight text-ivory [overflow-wrap:normal]">{w.name}</span>
+                    <span className="text-[0.8125rem] leading-snug text-ivory/65 [overflow-wrap:normal]">{w.description}</span>
+                  </span>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </div>
-    </ImageReveal>
+    </Reveal>
   )
 }

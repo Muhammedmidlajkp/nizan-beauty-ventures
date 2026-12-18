@@ -280,7 +280,10 @@ export const founder = {
   body: "Feeniya Nizan is an architect by training and a makeup artist by passion. She founded Nizan Makeovers in Calicut and grew it into one of Kerala's leading luxury bridal studios. With more than a decade in bridal makeup and hairstyling, she has styled brides across India, the UAE and Malaysia, works with celebrities, and teaches other artists through her masterclasses. Her architecture background shapes her work: an eye for structure, proportion and detail in every look.",
   instagram: { label: '@feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
   // REPLACE with brand photo
-  image: { src: '/images/founder.webp', alt: 'Portrait of founder Feeniya Nizan holding a makeup brush' },
+  image: {
+    src: '/images/founder-feeniya.webp',
+    alt: 'Founder Feeniya Nizan in an olive-green satin dress and a beige headscarf, standing in a garden café',
+  },
 }
 
 export const why = {

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import Image from 'next/image'
+import { useState, type CSSProperties } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { marquee, stats, ui } from '@/lib/content'
 import { CountUp, Reveal } from './motion'
@@ -34,11 +35,29 @@ export function BrandMarquee() {
   return (
     <div className="marquee-root relative overflow-hidden border-b border-border py-12 md:py-16">
       {/* Decorative repetition of the brand names (listed in text elsewhere), hidden from assistive tech */}
-      <div aria-hidden="true" data-paused={paused} className="marquee-track flex w-max animate-marquee items-center">
-        {items.map((name, i) => (
+      <div
+        aria-hidden="true"
+        data-paused={paused}
+        className="marquee-track flex w-max animate-marquee items-center [--logo-h:clamp(4.5rem,9vw,7.5rem)]"
+      >
+        {items.map((item, i) => (
           <span key={i} className="flex items-center">
-            <span className="whitespace-nowrap px-8 font-serif text-[clamp(3rem,7vw,6.5rem)] font-light uppercase leading-none tracking-tight text-outline md:px-12">
-              {name}
+            <span className="flex h-(--logo-h) items-center px-10 md:px-16">
+              {item.logo ? (
+                <Image
+                  src={item.logo.src}
+                  alt=""
+                  width={item.logo.width}
+                  height={item.logo.height}
+                  sizes="(min-width: 768px) 360px, 240px"
+                  className="w-auto"
+                  style={{ height: `calc(var(--logo-h) * ${item.logo.scale})` } as CSSProperties}
+                />
+              ) : (
+                <span className="whitespace-nowrap font-serif text-[calc(var(--logo-h)*0.52)] font-light uppercase leading-none tracking-tight text-outline">
+                  {item.name}
+                </span>
+              )}
             </span>
             <span className="text-2xl text-gold md:text-3xl">✦</span>
           </span>

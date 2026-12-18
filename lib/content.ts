@@ -73,7 +73,7 @@ export const nav: Link[] = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export const navCta = { label: 'Book a consultation', href: site.bookingUrl }
+export const navCta = { label: 'Contact us', href: '#contact' }
 export const navWhatsapp = { label: 'Chat on WhatsApp', href: site.whatsappUrl }
 
 export const hero = {
@@ -97,13 +97,20 @@ export const stats: Stat[] = [
   { text: 'Worldwide', label: 'India · UAE · Malaysia' },
 ]
 
-export const marquee = [
-  'Nizan Makeovers',
-  'Team N Makeovers',
-  'Wedeazy',
-  'Tharini',
-  'Zivani The Couture',
-  'Nizan Tech',
+export type MarqueeItem = {
+  name: string
+  /** Brand logo (transparent, one colour). `scale` balances wide wordmarks against stacked marks. */
+  logo?: { src: string; width: number; height: number; scale: number }
+}
+
+// Brands without a logo file yet are shown as text. Add `logo` to switch them over.
+export const marquee: MarqueeItem[] = [
+  { name: 'Nizan Makeovers', logo: { src: '/images/logos/nizan-makeovers.png', width: 273, height: 240, scale: 1 } },
+  { name: 'Team N Makeovers', logo: { src: '/images/logos/team-n-makeovers.png', width: 240, height: 240, scale: 1 } },
+  { name: 'Wedeazy' },
+  { name: 'Tharini', logo: { src: '/images/logos/taarini.png', width: 774, height: 240, scale: 0.62 } },
+  { name: 'Zivani The Couture', logo: { src: '/images/logos/zevaani.png', width: 1035, height: 240, scale: 0.68 } },
+  { name: 'Nizan Tech' },
 ]
 
 export const about = {

@@ -132,7 +132,7 @@ export type BrandTone = 'ivory' | 'stone' | 'blush' | 'gold'
 
 export type BrandVisual =
   | { type: 'image'; src: string; alt: string }
-  | { type: 'phone' }
+  | { type: 'phone'; screen: { src: string; alt: string } }
   | { type: 'tech' }
 
 export type Brand = {
@@ -215,7 +215,14 @@ export const brands: Brand[] = [
     ],
     cta: { label: 'Start your story', href: 'https://weddesy.nizantech.com/' },
     tone: 'stone',
-    visual: { type: 'phone' },
+    // Real screenshot of the live app's welcome screen (weddesy.nizantech.com), shown in a phone frame
+    visual: {
+      type: 'phone',
+      screen: {
+        src: '/images/wedeazy-app.webp',
+        alt: 'The Wedeazy app welcome screen: "Your wedding, directed like a movie", with Start your story and Explore as guest buttons',
+      },
+    },
   },
   {
     slug: 'taarini',

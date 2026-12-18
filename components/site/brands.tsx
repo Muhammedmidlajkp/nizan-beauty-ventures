@@ -12,7 +12,7 @@ import { TextLink } from './links'
 import { TechVisual, WedeazyPhone } from './brand-visuals'
 
 function BrandVisual({ brand }: { brand: Brand }) {
-  if (brand.visual.type === 'phone') return <WedeazyPhone />
+  if (brand.visual.type === 'phone') return <WedeazyPhone screen={brand.visual.screen} />
   if (brand.visual.type === 'tech') return <TechVisual />
   return (
     <ImageReveal className="aspect-[4/5] w-full bg-stone">

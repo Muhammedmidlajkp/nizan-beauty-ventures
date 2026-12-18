@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { CalendarCheck, MessageCircle } from 'lucide-react'
+import { Mail, MessageCircle } from 'lucide-react'
 import { navCta, navWhatsapp, ui } from '@/lib/content'
 import { cn } from '@/lib/utils'
 import { externalProps, NewTabHint } from './links'
@@ -41,7 +41,7 @@ export function StickyCta() {
         <NewTabHint href={navWhatsapp.href} />
       </a>
       <a href={navCta.href} {...externalProps(navCta.href)} className={cn(base, 'flex-1 bg-ink text-ivory hover:bg-gold hover:text-ink lg:hidden')}>
-        <CalendarCheck aria-hidden="true" strokeWidth={1.25} className="size-4" />
+        <Mail aria-hidden="true" strokeWidth={1.25} className="size-4" />
         {navCta.label}
         <NewTabHint href={navCta.href} />
       </a>

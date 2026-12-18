@@ -1,0 +1,18 @@
+320x568 sub 4.65 h1 2.27 outline-btn None face ['eyebrow', 'h1']
+360x640 sub 3.74 h1 2.16 outline-btn 1.82 face ['eyebrow', 'h1']
+360x780 sub 3.75 h1 2.16 outline-btn 1.72 face ['eyebrow', 'h1']
+375x667 sub 3.79 h1 2.2 outline-btn 1.8 face ['eyebrow', 'h1']
+390x844 sub 4.29 h1 2.33 outline-btn 1.74 face ['eyebrow', 'h1']
+412x915 sub 6.75 h1 2.59 outline-btn 1.74 face ['eyebrow', 'h1']
+430x932 sub 7.39 h1 2.54 outline-btn 1.75 face ['eyebrow', 'h1']
+667x375 sub 6.92 h1 3.14 outline-btn None face ['h1']
+844x390 sub None h1 3.32 outline-btn None face ['h1']
+768x1024 sub 8.14 h1 5.05 outline-btn 1.81 face clear
+834x1194 sub 7.86 h1 7.13 outline-btn 1.83 face clear
+1024x768 sub 10.51 h1 3.34 outline-btn 2.04 face ['h1']
+1024x1366 sub 8.86 h1 7.45 outline-btn 1.78 face clear
+1280x720 sub 12.47 h1 5.49 outline-btn 1.84 face ['h1']
+1366x768 sub 12.4 h1 6.18 outline-btn 2.04 face ['h1']
+1440x900 sub 12.42 h1 7.85 outline-btn 1.84 face ['h1']
+1920x1080 sub 12.49 h1 15.98 outline-btn 1.84 face clear
+2560x1440 sub 12.66 h1 16.39 outline-btn 1.84 face clear

@@ -5,9 +5,12 @@ import { brands, contact, hasHref, site } from '@/lib/content'
 import { siteUrl } from '@/lib/site-url'
 import './globals.css'
 
+// Cormorant is used at 300 (headlines) and 400 (wordmark, numerals, taglines), upright and italic.
+// All its faces are laid out on first render, so they all stay preloaded: with preload off, the browser
+// still fetches them before first paint, only one round trip later (measured: FCP +300 ms on Lighthouse mobile).
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['300', '400'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',

@@ -107,8 +107,9 @@ export type MarqueeItem = {
 export const marquee: MarqueeItem[] = [
   { name: 'Nizan Makeovers', logo: { src: '/images/logos/nizan-makeovers-color.png', width: 272, height: 240, scale: 1 } },
   { name: 'Team N Makeovers', logo: { src: '/images/logos/team-n-makeovers-color.png', width: 240, height: 240, scale: 1 } },
-  { name: 'Wedeazy' },
-  { name: 'Taarini', logo: { src: '/images/logos/taarini-color.png', width: 774, height: 240, scale: 0.62 } },
+  { name: 'Wedeazy', logo: { src: '/images/logos/weddesy-color.png', width: 876, height: 240, scale: 0.56 } },
+  // Taarini's logo is pale cream; on the cream strip it uses a deeper gold-beige of the same hue (#9C7C52)
+  { name: 'Taarini', logo: { src: '/images/logos/taarini-deep.png', width: 774, height: 240, scale: 0.62 } },
   { name: 'Zevaani The Couture', logo: { src: '/images/logos/zevaani-color.png', width: 1037, height: 240, scale: 0.68 } },
   { name: 'Nizan Tech' },
 ]

@@ -42,6 +42,12 @@
   --ring: var(--gold);
   --radius: 0.125rem;
 
+  /* Wedeazy brand colours (from its logo and app), used only on the Wedeazy card */
+  --wedeazy-pink-light: #f75384;
+  --wedeazy-pink: #da366f;
+  --wedeazy-rose: #a8234f;
+  --wedeazy-deep: #5e1230;
+
   /* Design tokens */
   --header-h: 5rem;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
@@ -256,4 +262,11 @@ html.lenis body {
 .marquee-root:hover .marquee-track,
 .marquee-root:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+/* Wedeazy card: the app's raspberry gradient with a soft glow behind the phone */
+@utility wedeazy-bg {
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--wedeazy-pink-light) 55%, transparent) 0%, transparent 55%),
+    linear-gradient(160deg, var(--wedeazy-pink) 0%, var(--wedeazy-rose) 55%, var(--wedeazy-deep) 100%);
 }

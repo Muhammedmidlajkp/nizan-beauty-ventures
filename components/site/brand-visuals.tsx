@@ -8,11 +8,11 @@ import { ImageReveal } from './motion'
 export function WedeazyPhone({ screen }: { screen: { src: string; alt: string } }) {
   const reduce = useReducedMotion()
   return (
-    <ImageReveal className="aspect-[4/5] w-full bg-maroon">
-      <div className="absolute inset-0 flex items-center justify-center bg-maroon">
+    <ImageReveal className="aspect-[4/5] w-full bg-(--wedeazy-rose)">
+      <div className="absolute inset-0 flex items-center justify-center wedeazy-bg">
         <span
           aria-hidden="true"
-          className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-serif text-[9rem] font-light italic leading-none [--outline:color-mix(in_oklab,var(--ivory)_22%,transparent)] text-outline md:text-[12rem]"
+          className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-serif text-[9rem] font-light italic leading-none [--outline:color-mix(in_oklab,var(--ivory)_35%,transparent)] text-outline md:text-[12rem]"
         >
           Wedeazy
         </span>
@@ -21,7 +21,7 @@ export function WedeazyPhone({ screen }: { screen: { src: string; alt: string } 
           animate={reduce ? undefined : { y: [0, -14, 0] }}
           transition={{ duration: 7, ease: 'easeInOut', repeat: Infinity }}
         >
-          <div className="aspect-[9/19] rounded-[2.6rem] bg-ink p-2 shadow-2xl">
+          <div className="aspect-[9/19] rounded-[2.6rem] bg-ink p-2 shadow-[0_30px_60px_-15px_rgb(60_8_28/0.6)]">
             <div className="relative h-full overflow-hidden rounded-[2.15rem] bg-ink">
               <Image src={screen.src} alt={screen.alt} fill sizes="290px" className="object-cover object-top" />
             </div>

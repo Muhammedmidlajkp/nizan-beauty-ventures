@@ -69,20 +69,23 @@ export function RevealLines({
 
 export function ImageReveal({ children, className }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion()
+  // Observe the unclipped outer frame: a target hidden by its own clip-path is not reliably
+  // reported by IntersectionObserver after an instant scroll jump (e.g. scroll restoration).
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-15% 0px' })
+  const shown = Boolean(reduce) || inView
   return (
-    <div className={cn('relative overflow-hidden', className)}>
+    <div ref={ref} className={cn('relative overflow-hidden', className)}>
       <m.div
         className="absolute inset-0"
         initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
-        whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-        viewport={{ once: true, margin: '-15% 0px' }}
+        animate={shown ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
         transition={{ duration: 1, ease: EASE }}
       >
         <m.div
           className="absolute inset-0"
           initial={reduce ? false : { scale: 1.06 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, margin: '-15% 0px' }}
+          animate={shown ? { scale: 1 } : undefined}
           transition={{ duration: 1.4, ease: EASE }}
         >
           {children}

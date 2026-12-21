@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A: Editorial duo spread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ivory:#faf7f2; --ink:#121212; --gold:#b8925a; --gold-light:#d8c3a2; --maroon:#5a1a22; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--maroon); color:var(--ivory); font:400 16px/1.65 Manrope, sans-serif; }
+  .note { background:#000; color:#ccc; font-size:12px; padding:8px 16px; }
+  section { max-width:1440px; margin:0 auto; padding:160px 64px; }
+  .kicker { font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-light); }
+  .display { font-family:'Cormorant Garamond', serif; font-weight:300; font-size:clamp(2.6rem,5vw,4.5rem); line-height:1.05; margin-top:16px; }
+  .display em { font-style:italic; color:var(--gold-light); }
+  .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:32px; margin-top:72px; }
+  .photos { grid-column:1 / span 6; position:relative; padding-bottom:180px; }
+  .frame { position:relative; aspect-ratio:4/5; overflow:hidden; background:#3b1016; }
+  .frame::after { content:""; position:absolute; inset:10px; border:1px solid color-mix(in oklab, var(--gold-light) 55%, transparent); pointer-events:none; }
+  .her { width:528px; max-width:88%; }
+  .her img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+  .him { position:absolute; width:320px; right:0; bottom:0; outline:10px solid var(--maroon); }
+  /* Tight crop on the 1080 source: x 340–980, y 20–820. CSS filter = illustration only; bake the grade into the WebP. */
+  .him img { position:absolute; width:168.75%; left:-53.125%; top:-2.5%; filter:sepia(.18) saturate(.9) hue-rotate(-8deg); }
+  .text { grid-column:8 / span 5; }
+  .mark { font-family:'Cormorant Garamond', serif; color:var(--gold); font-size:8rem; line-height:.6; height:56px; display:block; }
+  blockquote p { font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:300; font-size:clamp(1.8rem,2.8vw,2.6rem); line-height:1.15; }
+  .sig { font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:300; font-size:2.5rem; color:var(--gold); margin-top:24px; }
+  h3 { font-family:'Cormorant Garamond', serif; font-weight:300; font-size:2rem; line-height:1.1; margin-top:8px; }
+  .role { font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-light); }
+  .bio { color:rgb(250 247 242 / .8); max-width:36rem; margin-top:16px; }
+  a { color:var(--ivory); font-size:13px; font-weight:600; letter-spacing:.12em; display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:6px; text-decoration-color:var(--gold); }
+  .rule { width:64px; height:1px; background:var(--gold); margin:48px 0; }
+  .slot { margin-top:8px; font-size:13px; color:var(--gold-light); border:1px dashed rgb(216 195 162 / .5); padding:6px 10px; display:inline-block; }
+  @media (max-width:900px) {
+    section { padding:96px 24px; }
+    .grid { display:block; margin-top:40px; }
+    .photos { padding-bottom:0; }
+    .her { width:100%; max-width:none; }
+    .him { position:relative; width:240px; margin:48px 0 0 auto; outline:none; }
+    .text { margin-top:40px; }
+    .text .partner { margin-top:24px; }
+    .photos .him { display:none; }
+    .him-mobile { display:block !important; }
+  }
+  .him-mobile { display:none; }
+</style>
+</head>
+<body>
+<p class="note">Concept A mockup. Static, desktop-first with a mobile query. The co-founder grade here is a CSS approximation; production bakes it into the file.</p>
+<section aria-labelledby="h">
+  <h2 id="h" class="kicker">The founders</h2>
+  <p class="display">The people behind the <em>house</em></p>
+  <div class="grid">
+    <div class="photos">
+      <div class="frame her"><img src="../../../public/images/founder-feeniya.webp" alt="Founder Feeniya Nizan in an olive-green satin dress and a beige headscarf, standing in a garden café"></div>
+      <div class="frame him"><img src="../../../Claude%20outputs/cofounder.webp" alt="Co-founder Ar. Jasim Rasheed, smiling, in a grey blazer"></div>
+    </div>
+    <div class="text">
+      <figure>
+        <span class="mark" aria-hidden="true">&ldquo;</span>
+        <blockquote><p>My approach has always been simple – to bring out the most confident, beautiful version of every bride.</p></blockquote>
+        <figcaption class="sig" aria-hidden="true">Feeniya</figcaption>
+      </figure>
+      <p class="role" style="margin-top:32px">Founder</p>
+      <h3>Feeniya Nizan</h3>
+      <p class="bio">Feeniya Nizan is an architect by training and a makeup artist by passion. She founded Nizan Makeovers in Calicut and grew it into one of Kerala's leading luxury bridal studios. With more than a decade in bridal makeup and hairstyling, she has styled brides across India, the UAE and Malaysia, works with celebrities, and teaches other artists through her masterclasses.</p>
+      <a href="https://www.instagram.com/feeniya_nizan_/">@feeniya_nizan_</a>
+      <div class="rule"></div>
+      <div class="frame him him-mobile"><img src="../../../Claude%20outputs/cofounder.webp" alt="Co-founder Ar. Jasim Rasheed, smiling, in a grey blazer"></div>
+      <div class="partner">
+        <p class="role">Co-founder</p>
+        <h3>Ar. Jasim Rasheed</h3>
+        <p class="slot">[owner to confirm: one sentence; hidden if empty]</p><br>
+        <a href="https://www.instagram.com/jasimrasheed_jbr/">@jasimrasheed_jbr</a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

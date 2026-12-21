@@ -30,6 +30,12 @@ export function StatsStrip() {
   )
 }
 
+// Rendered width = --logo-h (clamp(72px, 9vw, 120px)) x scale x aspect ratio
+function logoSizes({ width, height, scale }: { width: number; height: number; scale: number }) {
+  const r = (scale * width) / height
+  return `(min-width: 1334px) ${Math.ceil(120 * r)}px, (min-width: 800px) ${(9 * r).toFixed(2)}vw, ${Math.ceil(72 * r)}px`
+}
+
 export function BrandMarquee() {
   const [paused, setPaused] = useState(false)
   const items = [...marquee, ...marquee]
@@ -50,7 +56,7 @@ export function BrandMarquee() {
                   alt=""
                   width={item.logo.width}
                   height={item.logo.height}
-                  sizes="(min-width: 768px) 360px, 240px"
+                  sizes={logoSizes(item.logo)}
                   className="w-auto"
                   style={{ height: `calc(var(--logo-h) * ${item.logo.scale})` } as CSSProperties}
                 />

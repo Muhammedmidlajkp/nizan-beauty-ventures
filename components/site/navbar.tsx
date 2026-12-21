@@ -16,6 +16,8 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
       {/* Logotype: fixed px sizes so it keeps its proportions under text zoom (logos are exempt from WCAG 1.4.4) */}
       <span className="font-serif text-[24px] font-normal tracking-[0.28em] md:text-[27px]">NIZAN</span>
       <span className="mt-1 text-[10px] font-semibold tracking-[0.42em]">BEAUTY VENTURES</span>
+      {/* Says where the link goes; visible text stays the start of the name (label-in-name) */}
+      <span className="sr-only">, {ui.homeSuffix}</span>
     </a>
   )
 }
@@ -191,7 +193,7 @@ export function Navbar() {
                       href={item.href}
                       onClick={close}
                       aria-current={active === item.href.slice(1) ? 'location' : undefined}
-                      className="flex items-baseline justify-between py-[clamp(0.75rem,2.4svh,1.25rem)] font-serif text-[clamp(2.25rem,6svh,3rem)] leading-none font-light transition-colors hover:text-gold-deep"
+                      className="flex items-baseline justify-between py-[clamp(0.75rem,2.4svh,1.25rem)] font-serif text-[clamp(2.25rem,6svh,3rem)] leading-none font-light transition-colors hover:text-gold-deep focus-visible:outline-offset-[-4px] focus-visible:shadow-none"
                       initial={{ y: '100%' }}
                       animate={{ y: '0%' }}
                       transition={{ duration: 0.6, ease: EASE, delay: 0.05 + i * 0.06 }}
@@ -223,6 +225,14 @@ export function Navbar() {
               >
                 {navWhatsapp.label}
               </PrimaryButton>
+              <button
+                type="button"
+                onClick={close}
+                className="mx-auto inline-flex min-h-11 items-center gap-2 px-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+              >
+                <X aria-hidden="true" strokeWidth={1.25} className="size-4" />
+                {ui.menuClose}
+              </button>
             </div>
           </m.div>
         )}

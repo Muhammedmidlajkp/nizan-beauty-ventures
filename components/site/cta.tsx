@@ -8,7 +8,7 @@ export function CallToAction() {
   return (
     <section
       aria-labelledby="cta-heading"
-      className="relative isolate flex min-h-[85svh] items-center justify-center overflow-hidden bg-ink section-y text-center text-ivory [--eyebrow:var(--color-gold)]"
+      className="relative isolate flex min-h-[85svh] items-center justify-center overflow-hidden bg-ink section-y text-center text-ivory [--eyebrow:var(--color-gold-light)]"
     >
       <Parallax amount={9} className="-z-10">
         <Image src={cta.image.src} alt={cta.image.alt} fill sizes="100vw" className="object-cover" />

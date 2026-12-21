@@ -21,7 +21,7 @@ export function WedeazyPhone({ screen }: { screen: { src: string; alt: string } 
         <m.div
           className="relative w-[58%] max-w-[290px]"
           animate={reduce ? undefined : { y: [0, -14, 0] }}
-          transition={{ duration: 7, ease: 'easeInOut', repeat: Infinity }}
+          transition={{ duration: 7, ease: 'easeInOut', repeat: 2 }}
         >
           <div className="aspect-[9/19] rounded-[2.6rem] bg-ink p-2 shadow-[0_30px_60px_-15px_rgb(60_8_28/0.6)]">
             <div className="relative h-full overflow-hidden rounded-[2.15rem] bg-ink">

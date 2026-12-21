@@ -74,7 +74,7 @@ export function BrandMarquee() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-pressed={paused}
-        aria-label={paused ? ui.marqueePlay : ui.marqueePause}
+        aria-label={ui.marqueePause}
         className="absolute right-3 top-1 flex size-11 items-center justify-center rounded-full bg-background text-foreground md:right-6"
       >
         {paused ? <Play aria-hidden="true" strokeWidth={1.25} className="size-4" /> : <Pause aria-hidden="true" strokeWidth={1.25} className="size-4" />}

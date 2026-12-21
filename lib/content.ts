@@ -291,6 +291,23 @@ export const founder = {
     src: '/images/founder-feeniya.webp',
     alt: 'Founder Feeniya Nizan in an olive-green satin dress and a beige headscarf, standing in a garden café',
   },
+  // Co-founder card, shown after Feeniya's story. Only confirmed facts: fill in `title`, `bio`
+  // and `instagram` once they are approved, and the card shows them automatically.
+  partner: {
+    kicker: 'Co-founder',
+    name: 'Ar. Jasim Rasheed',
+    // Structured data (JSON-LD) form of the name
+    schema: { name: 'Jasim Rasheed', honorificPrefix: 'Ar.' },
+    title: undefined as string | undefined, // e.g. 'Co-founder & Director' once confirmed
+    bio: undefined as string | undefined, // 1–2 confirmed lines
+    instagram: undefined as { label: string; href: string } | undefined, // e.g. @jasimrasheed_jbr once confirmed
+    image: {
+      src: '/images/founder-jasim-cofounder.webp',
+      width: 400,
+      height: 500,
+      alt: 'Co-founder Ar. Jasim Rasheed, smiling, in a grey blazer',
+    },
+  },
 }
 
 export const why = {

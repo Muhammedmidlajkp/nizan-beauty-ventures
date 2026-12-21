@@ -50,12 +50,6 @@
   --wedeazy-rose: #a8234f;
   --wedeazy-deep: #5e1230;
 
-  /* Nizan Tech brand colours (from nizantech.com), used only on the Nizan Tech block */
-  --tech-navy: #13284d;
-  --tech-navy-deep: #0b1730;
-  --tech-blue: #007aff;
-  --tech-blue-light: #6cb2ff;
-
   /* Design tokens */
   --header-h: 5rem;
   /* Hero headline: width-led, but capped by viewport height so short screens keep the CTAs in view.
@@ -317,12 +311,4 @@ html.lenis body {
   background:
     radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--wedeazy-pink-light) 55%, transparent) 0%, transparent 55%),
     linear-gradient(160deg, var(--wedeazy-pink) 0%, var(--wedeazy-rose) 55%, var(--wedeazy-deep) 100%);
-}
-
-/* Nizan Tech block: the agency's navy with a blue glow, like its own site */
-@utility tech-panel {
-  background:
-    radial-gradient(ellipse at 85% 8%, color-mix(in oklab, var(--tech-blue) 26%, transparent) 0%, transparent 55%),
-    radial-gradient(ellipse at 0% 100%, color-mix(in oklab, var(--tech-blue) 12%, transparent) 0%, transparent 50%),
-    linear-gradient(165deg, var(--tech-navy) 0%, var(--tech-navy-deep) 100%);
 }

@@ -138,7 +138,7 @@ export type BrandTone = 'ivory' | 'stone' | 'blush' | 'gold'
 export type BrandVisual =
   | { type: 'image'; src: string; alt: string }
   | { type: 'phone'; screen: { src: string; alt: string } }
-  | { type: 'tech'; desktop: { src: string; alt: string }; mobile: { src: string; alt: string } }
+  | { type: 'tech' }
 
 export type WorkIcon = 'fleet' | 'timebox' | 'booking' | 'erp' | 'face'
 
@@ -275,15 +275,7 @@ export const brands: Brand[] = [
     cta: { label: "Let's talk", href: 'https://nizantech.com/' },
     tone: 'stone',
     dark: true,
-    // Real screenshots of nizantech.com (desktop and phone) above the product list
-    visual: {
-      type: 'tech',
-      desktop: {
-        src: '/images/nizantech-site-desktop.webp',
-        alt: 'The Nizan Tech website: "Showcase Your Digital Potential" with View Our Work and Our Services buttons',
-      },
-      mobile: { src: '/images/nizantech-site-mobile.webp', alt: 'The Nizan Tech website on a phone' },
-    },
+    visual: { type: 'tech' },
   },
 ]
 

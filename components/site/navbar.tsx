@@ -121,7 +121,7 @@ export function Navbar() {
           solid ? 'border-border bg-background text-foreground' : 'border-transparent bg-transparent text-ivory',
         )}
       >
-        <div className="shell grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center md:h-24 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="shell grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center md:h-24 lg:grid-cols-[1fr_auto_1fr] short:h-16">
           <Wordmark onClick={close} />
 
           <nav aria-label={ui.primaryNavLabel} className="hidden lg:block">

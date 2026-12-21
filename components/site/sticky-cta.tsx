@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Mail, MessageCircle } from 'lucide-react'
+import { CalendarCheck, MessageCircle } from 'lucide-react'
 import { navCta, navWhatsapp, ui } from '@/lib/content'
 import { cn } from '@/lib/utils'
 import { externalProps, NewTabHint } from './links'
@@ -29,19 +29,20 @@ export function StickyCta() {
       role="region"
       aria-label={ui.stickyLabel}
       className={cn(
-        'fixed inset-x-0 bottom-0 z-30 flex gap-3 border-t border-border bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-(--shadow-bar) transition-[transform,opacity] duration-(--dur-slow) ease-(--ease-brand) lg:inset-x-auto lg:bottom-6 lg:right-6 lg:rounded-full lg:border lg:p-0 lg:shadow-lg',
+        // short:hidden: on landscape phones the bar would cover a large share of the screen (MR-02); the header and hero still offer both actions
+        'fixed inset-x-0 bottom-0 z-30 flex gap-3 border-t border-border bg-background pt-3 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] shadow-(--shadow-bar) transition-[transform,opacity] duration-(--dur-slow) ease-(--ease-brand) lg:inset-x-auto lg:bottom-6 lg:right-6 lg:rounded-full lg:border lg:p-0 lg:shadow-lg short:hidden',
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0 lg:translate-y-4',
       )}
       inert={!show}
     >
-      <a href={navWhatsapp.href} {...externalProps(navWhatsapp.href)} className={cn(base, 'flex-1 bg-maroon text-ivory hover:bg-gold hover:text-ink lg:rounded-full lg:px-6')}>
+      <a href={navWhatsapp.href} {...externalProps(navWhatsapp.href)} className={cn(base, 'flex-1 bg-maroon text-ivory hover:bg-gold hover:text-ink lg:size-14 lg:flex-none lg:rounded-full lg:p-0')}>
         <MessageCircle aria-hidden="true" strokeWidth={1.25} className="size-4" />
-        <span aria-hidden="true">{ui.whatsappShort}</span>
+        <span aria-hidden="true" className="lg:hidden">{ui.whatsappShort}</span>
         <span className="sr-only">{ui.whatsappAria}</span>
         <NewTabHint href={navWhatsapp.href} />
       </a>
       <a href={navCta.href} {...externalProps(navCta.href)} className={cn(base, 'flex-1 bg-ink text-ivory hover:bg-gold hover:text-ink lg:hidden')}>
-        <Mail aria-hidden="true" strokeWidth={1.25} className="size-4" />
+        <CalendarCheck aria-hidden="true" strokeWidth={1.25} className="size-4" />
         {navCta.label}
         <NewTabHint href={navCta.href} />
       </a>

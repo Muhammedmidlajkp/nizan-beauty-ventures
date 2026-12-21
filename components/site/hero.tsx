@@ -45,9 +45,10 @@ export function Hero() {
             alt={hero.image.alt}
             fill
             preload
+            fetchPriority="high"
             // Portrait screens crop a 16:9 photo by height, so it renders ~178vh wide, not 100vw
             sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
-            className="object-cover object-[72%_center]"
+            className="object-cover object-[72%_center] short:object-[72%_18%]"
           />
         </div>
       </m.div>

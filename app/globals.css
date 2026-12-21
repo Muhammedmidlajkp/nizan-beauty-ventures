@@ -69,7 +69,27 @@
 
 @media (max-height: 30rem) {
   :root {
+    /* Landscape phones / short screens: compact header so content keeps the viewport (MR-02) */
+    --header-h: 4rem;
     --hero-size: clamp(2.25rem, min(1.2rem + 6.4vw, 9svh), 3.5rem);
+  }
+}
+
+/* Browsers without small-viewport units (iOS < 15.4, older Samsung Internet) would drop the
+   whole --hero-size value and fall back to 16px: give them the vh equivalents (MR-09). */
+@supports not (height: 1svh) {
+  :root {
+    --hero-size: clamp(2.5rem, min(1.2rem + 6.4vw, 6.6vh), 3.5rem);
+  }
+  @media (width >= 48rem) {
+    :root {
+      --hero-size: clamp(2.5rem, min(1.2rem + 6.4vw, 11vh), 7.5rem);
+    }
+  }
+  @media (max-height: 30rem) {
+    :root {
+      --hero-size: clamp(2.25rem, min(1.2rem + 6.4vw, 9vh), 3.5rem);
+    }
   }
 }
 
@@ -176,12 +196,16 @@
   margin-inline: auto;
   width: 100%;
   max-width: 1440px;
-  padding-inline: 1.5rem;
+  /* max(): keeps content clear of the notch and rounded corners in landscape (viewport-fit=cover) */
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
   @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
   }
   @media (width >= 64rem) {
-    padding-inline: 4rem;
+    padding-left: max(4rem, env(safe-area-inset-left));
+    padding-right: max(4rem, env(safe-area-inset-right));
   }
 }
 
@@ -255,6 +279,12 @@
   @media (width < 64rem) {
     html {
       scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+  }
+  /* The sticky bar is hidden on short (landscape) screens, so no bottom reserve there */
+  @media (width < 64rem) and (max-height: 30rem) {
+    html {
+      scroll-padding-bottom: 0;
     }
   }
   /* Reflow safety for large text-zoom: a word may wrap only if it would otherwise overflow its box */

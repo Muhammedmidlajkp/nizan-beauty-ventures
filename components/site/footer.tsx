@@ -67,7 +67,7 @@ export function Footer() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-(--header-h) overflow-hidden bg-ink pt-24 pb-[env(safe-area-inset-bottom)] text-ivory md:pt-32 max-lg:pb-24 [--eyebrow:var(--color-gold)]"
+      className="scroll-mt-(--header-h) overflow-hidden bg-ink pt-24 pb-[env(safe-area-inset-bottom)] text-ivory md:pt-32 max-lg:pb-[calc(5.5rem+env(safe-area-inset-bottom))] max-lg:short:pb-[env(safe-area-inset-bottom)] [--eyebrow:var(--color-gold)]"
     >
       <div className="shell">
         <Reveal>

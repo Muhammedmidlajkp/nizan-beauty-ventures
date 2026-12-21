@@ -45,7 +45,7 @@ const workIcons: Record<WorkIcon, LucideIcon> = {
 /** Nizan Tech: a "studio" browser window showcasing the products the agency has built. */
 export function TechVisual({ work }: { work: { name: string; description: string; icon: WorkIcon }[] }) {
   return (
-    <Reveal className="relative overflow-hidden rounded-[2px] border border-ivory/10 bg-ink px-4 py-8 sm:px-8 md:px-5 md:py-12 xl:px-10">
+    <Reveal className="relative overflow-hidden rounded-[2px] border border-ivory/10 bg-ink px-2.5 py-6 sm:px-8 sm:py-8 md:px-5 md:py-12 xl:px-10">
       <div aria-hidden="true" className="absolute inset-0 tech-grid opacity-60" />
       <div aria-hidden="true" className="absolute inset-0 tech-glow" />
 
@@ -62,7 +62,7 @@ export function TechVisual({ work }: { work: { name: string; description: string
           <span className="w-[42px]" />
         </div>
 
-        <div className="p-4 sm:p-6">
+        <div className="p-3 sm:p-6">
           <p className="eyebrow">{ui.techWindowLabel}</p>
           <ol className="mt-4 flex flex-col gap-2">
             {work.map((w) => {
@@ -70,9 +70,9 @@ export function TechVisual({ work }: { work: { name: string; description: string
               return (
                 <li
                   key={w.name}
-                  className="flex items-center gap-3.5 rounded-lg border border-ivory/10 bg-ivory/[0.03] px-3.5 py-3"
+                  className="flex items-center gap-3 rounded-lg border border-ivory/10 bg-ivory/[0.03] px-3 py-3 sm:gap-3.5 sm:px-3.5"
                 >
-                  <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-md bg-gold/12 text-gold ring-1 ring-gold/25">
+                  <span aria-hidden="true" className="flex size-9 shrink-0 items-center sm:size-10 justify-center rounded-md bg-gold/12 text-gold ring-1 ring-gold/25">
                     <Icon strokeWidth={1.4} className="size-[18px]" />
                   </span>
                   <span className="flex min-w-0 flex-col">

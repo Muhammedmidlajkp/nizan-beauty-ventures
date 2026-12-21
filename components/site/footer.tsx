@@ -3,6 +3,21 @@ import { contact, hasHref, ui } from '@/lib/content'
 import { Reveal } from './motion'
 import { externalProps, NewTabHint } from './links'
 
+const EMAIL = /^([^\s@]+)(@[^\s@]+)$/
+
+/** A long email may wrap before its "@" instead of mid-word (4-column footer at 1024px). */
+function breakable(children: ReactNode) {
+  const match = typeof children === 'string' ? EMAIL.exec(children) : null
+  if (!match) return children
+  return (
+    <>
+      {match[1]}
+      <wbr />
+      {match[2]}
+    </>
+  )
+}
+
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -10,7 +25,7 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
       {...externalProps(href)}
       className="inline-flex min-h-11 items-center text-sm leading-relaxed text-ivory/90 underline-offset-4 transition-colors duration-(--dur-slow) hover:text-gold hover:underline"
     >
-      {children}
+      {breakable(children)}
       <NewTabHint href={href} />
     </a>
   )

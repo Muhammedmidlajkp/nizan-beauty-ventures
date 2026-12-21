@@ -15,10 +15,11 @@ export function StatsStrip() {
             <Reveal
               key={stat.label}
               delay={i * 0.08}
-              className="flex min-w-0 flex-col gap-3 bg-background px-3 py-10 md:px-8 md:py-16 lg:px-6"
+              className="flex min-w-0 flex-col gap-3 bg-background px-3 py-10 max-[22.5rem]:px-2.5 md:px-8 md:py-16 lg:px-6"
             >
-              <dt className="order-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground [overflow-wrap:anywhere] sm:text-xs sm:tracking-[0.18em]">{stat.label}</dt>
-              <dd className="order-1 font-serif text-[clamp(1.75rem,8.5vw,3rem)] font-light leading-none tracking-tight md:text-[clamp(2.75rem,6vw,4.5rem)] lg:text-[clamp(2.25rem,4vw,4.5rem)]">
+              {/* Narrowest phones (< 360px): hyphenate long labels and step the figure down so "Worldwide" fits its cell */}
+              <dt className="order-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground hyphens-auto [overflow-wrap:anywhere] max-[22.5rem]:tracking-[0.05em] sm:text-xs sm:tracking-[0.18em]">{stat.label}</dt>
+              <dd className="order-1 font-serif text-[clamp(1.75rem,8.5vw,3rem)] max-[22.5rem]:text-2xl font-light leading-none tracking-tight md:text-[clamp(2.75rem,6vw,4.5rem)] lg:text-[clamp(2.25rem,4vw,4.5rem)]">
                 {stat.value !== undefined ? <CountUp to={stat.value} suffix={stat.suffix} /> : stat.text}
               </dd>
             </Reveal>
@@ -27,6 +28,12 @@ export function StatsStrip() {
       </div>
     </section>
   )
+}
+
+// Rendered width = --logo-h (clamp(72px, 9vw, 120px)) x scale x aspect ratio
+function logoSizes({ width, height, scale }: { width: number; height: number; scale: number }) {
+  const r = (scale * width) / height
+  return `(min-width: 1334px) ${Math.ceil(120 * r)}px, (min-width: 800px) ${(9 * r).toFixed(2)}vw, ${Math.ceil(72 * r)}px`
 }
 
 export function BrandMarquee() {
@@ -49,7 +56,7 @@ export function BrandMarquee() {
                   alt=""
                   width={item.logo.width}
                   height={item.logo.height}
-                  sizes="(min-width: 768px) 360px, 240px"
+                  sizes={logoSizes(item.logo)}
                   className="w-auto"
                   style={{ height: `calc(var(--logo-h) * ${item.logo.scale})` } as CSSProperties}
                 />

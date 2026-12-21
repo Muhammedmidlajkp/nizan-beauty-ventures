@@ -40,7 +40,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
       className={cn(
         'scroll-mt-(--header-h) py-16 md:py-24',
         dark
-          ? 'bg-ink px-6 py-16 text-ivory [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
+          ? 'bg-ink px-4 py-16 text-ivory sm:px-6 [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
           : 'border-t border-border first:border-t-0',
       )}
     >
@@ -103,7 +103,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
               <p className="eyebrow">{ui.promiseLabel}</p>
               <ul className="mt-4 flex flex-col">
                 {brand.promise.map((p) => (
-                  <li key={p} className="flex gap-3 border-t border-foreground/10 py-3 text-sm leading-relaxed">
+                  <li key={p} className="flex gap-3 border-t border-foreground/10 py-3 text-sm leading-relaxed max-md:text-base">
                     <Check aria-hidden="true" strokeWidth={1.25} className="mt-0.5 size-4 shrink-0 text-gold-deep" />
                     {p}
                   </li>
@@ -159,7 +159,7 @@ export function Brands() {
                     href={`#${b.slug}`}
                     aria-current={active === i ? 'true' : undefined}
                     className={cn(
-                      'group flex items-center gap-3 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-500',
+                      'group flex min-h-11 items-center gap-3 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-500',
                       active === i ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >

@@ -9,11 +9,25 @@ import { TextLink } from './links'
 function Profile({ person, index, reverse }: { person: FounderProfile; index: number; reverse: boolean }) {
   const headingId = `founder-${index}-name`
   return (
+    // Phones/tablets: role + name first, then the portrait, then the words (UX-13).
+    // Desktop: portrait on one side spanning both rows; name above, words below on the other side.
     <article
       aria-labelledby={headingId}
-      className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:gap-8"
+      className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-0"
     >
-      <div className={cn('lg:col-span-5', reverse && 'lg:order-2 lg:col-start-8')}>
+      <div className={cn('lg:col-span-6 lg:row-start-1 lg:self-end', reverse ? 'lg:col-start-1' : 'lg:col-start-7')}>
+        <Reveal>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">{person.role}</p>
+          <h3
+            id={headingId}
+            className="mt-3 font-serif text-[clamp(2.25rem,3.6vw,3.25rem)] font-light leading-[1.05] tracking-[-0.01em] text-balance"
+          >
+            {person.name}
+          </h3>
+        </Reveal>
+      </div>
+
+      <div className={cn('max-lg:max-w-md lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:self-center', reverse && 'lg:col-start-8')}>
         <div className="relative">
           <ImageReveal className="aspect-[4/5] w-full rounded-(--radius-brand) bg-ink/20">
             <Parallax amount={6}>
@@ -21,7 +35,7 @@ function Profile({ person, index, reverse }: { person: FounderProfile; index: nu
                 src={person.image.src}
                 alt={person.image.alt}
                 fill
-                sizes="(min-width: 1280px) 528px, (min-width: 1024px) 40vw, 100vw"
+                sizes="(min-width: 1280px) 528px, (min-width: 1024px) 40vw, (min-width: 480px) 448px, 100vw"
                 className="object-cover"
                 style={person.image.position ? { objectPosition: person.image.position } : undefined}
               />
@@ -32,21 +46,11 @@ function Profile({ person, index, reverse }: { person: FounderProfile; index: nu
         </div>
       </div>
 
-      <div className={cn('flex flex-col lg:col-span-6', reverse ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7')}>
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">{person.role}</p>
-          <h3
-            id={headingId}
-            className="mt-3 font-serif text-[clamp(2.25rem,3.6vw,3.25rem)] font-light leading-[1.05] tracking-[-0.01em] text-balance"
-          >
-            {person.name}
-          </h3>
-        </Reveal>
-
+      <div className={cn('flex flex-col lg:col-span-6 lg:row-start-2 lg:self-start', reverse ? 'lg:col-start-1' : 'lg:col-start-7')}>
         {/* Placeholder copy (demo: true in content.ts) is never shown: only confirmed facts go live */}
         {!person.demo && (
           <>
-          <figure className="mt-8">
+          <figure className="lg:mt-8">
             <Reveal delay={0.05}>
               <span aria-hidden="true" className="block h-12 font-serif text-[6rem] leading-none text-gold md:h-14 md:text-[7rem]">
                 {'“'}

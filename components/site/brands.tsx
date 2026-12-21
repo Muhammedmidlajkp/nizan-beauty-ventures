@@ -13,7 +13,8 @@ import { TechVisual, WedeazyPhone } from './brand-visuals'
 
 function BrandVisual({ brand }: { brand: Brand }) {
   if (brand.visual.type === 'phone') return <WedeazyPhone screen={brand.visual.screen} />
-  if (brand.visual.type === 'tech') return <TechVisual work={brand.work ?? []} />
+  if (brand.visual.type === 'tech')
+    return <TechVisual work={brand.work ?? []} desktop={brand.visual.desktop} mobile={brand.visual.mobile} />
   return (
     <ImageReveal className="aspect-[4/5] w-full bg-stone">
       <Parallax amount={7}>
@@ -40,7 +41,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
       className={cn(
         'scroll-mt-(--header-h) py-16 md:py-24',
         dark
-          ? 'bg-ink px-4 py-16 text-ivory sm:px-6 [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
+          ? 'tech-panel px-4 py-16 text-ivory sm:px-6 [--eyebrow:var(--tech-blue-light)] md:px-12 md:py-20 lg:px-14'
           : 'border-t border-border first:border-t-0',
       )}
     >
@@ -58,8 +59,8 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
         <div className={cn('flex min-w-0 flex-col', dark ? 'order-1' : reverse && 'md:order-1')}>
           <Reveal>
             <div className="flex items-center gap-4">
-              <span className={cn('font-serif text-lg', dark ? 'text-gold' : 'text-gold-deep')}>{brand.index}</span>
-              <span aria-hidden="true" className="h-px w-10 bg-gold" />
+              <span className={cn('font-serif text-lg', dark ? 'text-(--tech-blue-light)' : 'text-gold-deep')}>{brand.index}</span>
+              <span aria-hidden="true" className={cn('h-px w-10', dark ? 'bg-(--tech-blue)' : 'bg-gold')} />
             </div>
           </Reveal>
           <Reveal delay={0.05}>
@@ -89,7 +90,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
                   key={h}
                   className={cn(
                     'rounded-[2px] border px-3 py-2 text-[0.8125rem] leading-snug tracking-wide',
-                    dark ? 'border-ivory/20 text-ivory/85' : 'border-foreground/15 text-foreground/80',
+                    dark ? 'border-(--tech-blue)/40 bg-(--tech-blue)/10 text-ivory/90' : 'border-foreground/15 text-foreground/80',
                   )}
                 >
                   {h}

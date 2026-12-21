@@ -43,27 +43,32 @@ function Profile({ person, index, reverse }: { person: FounderProfile; index: nu
           </h3>
         </Reveal>
 
-        <figure className="mt-8">
-          <Reveal delay={0.05}>
-            <span aria-hidden="true" className="block h-12 font-serif text-[6rem] leading-none text-gold md:h-14 md:text-[7rem]">
-              {'“'}
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <blockquote>
-              <p className="font-serif text-[clamp(1.6rem,2.6vw,2.4rem)] font-light italic leading-[1.2] text-balance">
-                {person.quote}
-              </p>
-            </blockquote>
-          </Reveal>
-          <figcaption className="sr-only">{person.name}</figcaption>
-        </figure>
+        {/* Placeholder copy (demo: true in content.ts) is never shown: only confirmed facts go live */}
+        {!person.demo && (
+          <>
+          <figure className="mt-8">
+            <Reveal delay={0.05}>
+              <span aria-hidden="true" className="block h-12 font-serif text-[6rem] leading-none text-gold md:h-14 md:text-[7rem]">
+                {'“'}
+              </span>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <blockquote>
+                <p className="font-serif text-[clamp(1.6rem,2.6vw,2.4rem)] font-light italic leading-[1.2] text-balance">
+                  {person.quote}
+                </p>
+              </blockquote>
+            </Reveal>
+            <figcaption className="sr-only">{person.name}</figcaption>
+          </figure>
 
-        <Reveal delay={0.15}>
-          <p className="mt-8 max-w-xl border-t border-ivory/15 pt-8 text-base leading-relaxed text-ivory/80 text-pretty">
-            {person.bio}
-          </p>
-        </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mt-8 max-w-xl border-t border-ivory/15 pt-8 text-base leading-relaxed text-ivory/80 text-pretty">
+              {person.bio}
+            </p>
+          </Reveal>
+          </>
+        )}
 
         {person.instagram && (
           <Reveal delay={0.2} className="mt-6">

@@ -44,7 +44,7 @@ export const site = {
 
 export const ui = {
   skipLink: 'Skip to content',
-  homeLabel: 'Nizan Beauty Ventures, back to top',
+  homeSuffix: 'back to top',
   primaryNavLabel: 'Primary',
   mobileNavLabel: 'Mobile',
   menuOpen: 'Open menu',
@@ -54,7 +54,6 @@ export const ui = {
   scroll: 'Scroll',
   hoursLabel: 'Hours',
   marqueePause: 'Pause brand names animation',
-  marqueePlay: 'Play brand names animation',
   marqueeLabel: 'Our brands',
   statsLabel: 'The group in numbers',
   heroLabel: 'Introduction',

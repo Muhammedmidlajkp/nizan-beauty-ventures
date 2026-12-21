@@ -40,7 +40,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
       className={cn(
         'scroll-mt-(--header-h) py-16 md:py-24',
         dark
-          ? 'bg-ink px-6 py-16 text-ivory [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
+          ? 'bg-ink px-4 py-16 text-ivory sm:px-6 [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
           : 'border-t border-border first:border-t-0',
       )}
     >

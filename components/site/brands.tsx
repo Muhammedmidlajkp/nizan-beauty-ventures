@@ -3,8 +3,8 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
-import { Check } from 'lucide-react'
-import { brands, brandsIntro, ui, type Brand } from '@/lib/content'
+import { Check, MessageCircle } from 'lucide-react'
+import { brandWhatsappUrl, brands, brandsIntro, ui, type Brand } from '@/lib/content'
 import { cn } from '@/lib/utils'
 import { ImageReveal, Parallax, Reveal } from './motion'
 import { Section, SectionHeading } from './section'
@@ -38,7 +38,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
       id={brand.slug}
       aria-labelledby={`${brand.slug}-name`}
       className={cn(
-        'scroll-mt-(--header-h) py-16 md:py-24',
+        'scroll-mt-[calc(var(--header-h)+4rem)] py-16 md:py-24 xl:scroll-mt-(--header-h) short:scroll-mt-(--header-h)',
         dark
           ? 'bg-ink px-4 py-16 text-ivory sm:px-6 [--eyebrow:var(--color-gold)] md:px-12 md:py-20 lg:px-14'
           : 'border-t border-border first:border-t-0',
@@ -48,7 +48,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
         className={cn(
           'grid items-center gap-10 xl:gap-16',
           // The Nizan Tech showcase needs width: stack it under the text until there is room side by side
-          dark ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10',
+          dark ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]',
         )}
       >
         <div className={cn('min-w-0', dark ? 'order-2' : reverse && 'md:order-2')}>
@@ -112,16 +112,65 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
             </Reveal>
           )}
 
-          {brand.cta && (
-            <Reveal delay={0.3} className="mt-10">
+          <Reveal delay={0.3} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2">
+            {brand.cta && (
               <TextLink href={brand.cta.href} tone={dark ? 'light' : 'dark'}>
                 {brand.cta.label}
               </TextLink>
-            </Reveal>
-          )}
+            )}
+            <TextLink
+              href={brandWhatsappUrl(brand.name)}
+              tone={dark ? 'light' : 'dark'}
+              icon={<MessageCircle aria-hidden="true" strokeWidth={1.25} className="size-4" />}
+            >
+              {ui.brandEnquiry}
+              <span className="sr-only"> – {brand.name}</span>
+            </TextLink>
+          </Reveal>
         </div>
       </div>
     </article>
+  )
+}
+
+// Phones and tablets (< xl): a sticky, horizontally scrolling row of brand links under the header,
+// so one brand is one tap away (council D2). Real anchors, 44px targets, aria-current; on short
+// (landscape) screens it does not stick, to keep the viewport free.
+function BrandChips({ active, tone }: { active: number; tone: Brand['tone'] }) {
+  const listRef = useRef<HTMLUListElement>(null)
+
+  // Keep the active chip in view by scrolling the row itself (never the page)
+  useEffect(() => {
+    const list = listRef.current
+    const chip = list?.children[active] as HTMLElement | undefined
+    if (!list || !chip) return
+    const left = chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2
+    list.scrollTo({ left, behavior: 'smooth' })
+  }, [active])
+
+  return (
+    <nav
+      aria-label={ui.brandChipsLabel}
+      className="sticky top-(--header-h) z-20 -mx-6 border-b border-border px-6 py-2 transition-colors duration-1000 ease-out md:-mx-10 md:px-10 lg:-mx-16 lg:px-16 xl:hidden short:static"
+      style={{ backgroundColor: `var(--tone-${tone})` }}
+    >
+      <ul ref={listRef} className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {brands.map((b, i) => (
+          <li key={b.slug} className="shrink-0">
+            <a
+              href={`#${b.slug}`}
+              aria-current={active === i ? 'true' : undefined}
+              className={cn(
+                'inline-flex min-h-11 items-center whitespace-nowrap rounded-(--radius-brand) border px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-(--dur-slow) focus-visible:outline-offset-[-4px] focus-visible:shadow-none',
+                active === i ? 'border-ink bg-ink text-ivory' : 'border-foreground/20 text-foreground hover:border-foreground/50',
+              )}
+            >
+              {b.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
@@ -150,8 +199,10 @@ export function Brands() {
           </Reveal>
         </div>
 
-        <div className="grid lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12 xl:gap-16">
-          <aside aria-label={ui.brandIndexLabel} className="hidden lg:sticky lg:top-36 lg:block lg:self-start lg:pt-24">
+        <BrandChips active={active} tone={brands[active].tone} />
+
+        <div className="grid xl:grid-cols-[190px_minmax(0,1fr)] xl:gap-16">
+          <aside aria-label={ui.brandIndexLabel} className="hidden xl:sticky xl:top-36 xl:block xl:self-start xl:pt-24">
             <ol className="flex flex-col">
               {brands.map((b, i) => (
                 <li key={b.slug}>

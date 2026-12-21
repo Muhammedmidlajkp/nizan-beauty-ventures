@@ -36,11 +36,19 @@ export const site = {
   ],
   bookingUrl: 'https://teamnmakeovers.com/book',
   whatsappNumber: '919645424281',
+  // Hero (bridal context): bridal prefill. Everywhere else: a neutral one (council verdict, owner questions #4)
   whatsappMessage: 'Hello Nizan Beauty Ventures, I would like to enquire about a bridal consultation.',
   whatsappUrl: `https://wa.me/919645424281?text=${encodeURIComponent(
     'Hello Nizan Beauty Ventures, I would like to enquire about a bridal consultation.',
   )}`,
+  whatsappGeneralUrl: `https://wa.me/919645424281?text=${encodeURIComponent(
+    "Hello Nizan Beauty Ventures, I'd like to make an enquiry.",
+  )}`,
 }
+
+/** WhatsApp link to the group's enquiry number with a prefilled message naming one brand. */
+export const brandWhatsappUrl = (brandName: string) =>
+  `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(`Hello Nizan Beauty Ventures, I'd like to know more about ${brandName}.`)}`
 
 export const ui = {
   skipLink: 'Skip to content',
@@ -62,6 +70,9 @@ export const ui = {
   whatsappAria: 'Chat on WhatsApp',
   stickyLabel: 'Quick contact',
   promiseLabel: 'Our promise',
+  brandEnquiry: 'Enquire on WhatsApp',
+  brandChipsLabel: 'Jump to a brand',
+  bookShort: 'Book',
   techWindowUrl: 'nizantech.com',
   techWindowLabel: "Products we've built",
 }
@@ -73,8 +84,9 @@ export const nav: Link[] = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export const navCta = { label: 'Contact us', href: '#contact' }
-export const navWhatsapp = { label: 'Chat on WhatsApp', href: site.whatsappUrl }
+// Header and sticky-bar primary action = booking; "Contact" stays in the nav (council verdict #6)
+export const navCta = { label: 'Book a consultation', href: site.bookingUrl }
+export const navWhatsapp = { label: 'Chat on WhatsApp', href: site.whatsappGeneralUrl }
 
 export const hero = {
   eyebrow: 'Nizan Beauty Ventures',
@@ -358,8 +370,8 @@ export const cta = {
   eyebrow: 'Reserve your date',
   heading: ["Let's create your", 'day together'],
   body: "Wedding dates fill quickly in peak season. Tell us your date and we'll help you with the rest.",
-  primary: { label: 'Check availability', href: site.bookingUrl },
-  secondary: { label: 'Chat on WhatsApp', href: site.whatsappUrl },
+  primary: { label: 'Book a consultation', href: site.bookingUrl },
+  secondary: { label: 'Chat on WhatsApp', href: site.whatsappGeneralUrl },
   // REPLACE with brand photo
   image: { src: '/images/cta-jewellery.webp', alt: "A bride's hennaed hands with gold bangles resting on red silk" },
 }

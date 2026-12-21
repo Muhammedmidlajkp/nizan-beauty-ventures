@@ -53,8 +53,12 @@ export function RevealLines({
   id?: string
 }) {
   const reduce = useReducedMotion()
+  // Observe the heading, not each masked line: a line that wraps onto two rows (narrow phones, text zoom)
+  // starts fully clipped by its own mask, so IntersectionObserver would never report it and it stayed hidden.
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-10% 0px' })
   return (
-    <Tag id={id} className={className}>
+    <Tag ref={ref} id={id} className={className}>
       {lines.map((line, i) => (
         // The mask is taller than the line box so descenders (y, g, p) are never clipped
         <span key={i} className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
@@ -66,8 +70,7 @@ export function RevealLines({
             <m.span
               className="block"
               initial={reduce ? false : { y: '115%' }}
-              whileInView={{ y: '0%' }}
-              viewport={{ once: true, margin: '-10% 0px' }}
+              animate={inView ? { y: '0%' } : undefined}
               transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.1 }}
             >
               {line}{' '}

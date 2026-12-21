@@ -35,6 +35,12 @@ const nextConfig = {
           ...(isProd ? [{ key: 'Content-Security-Policy', value: csp }] : []),
         ],
       },
+      {
+        // Photos are replaced under new file names, so a day of browser cache (plus a week of
+        // background revalidation) is safe; the optimizer inherits it for /_next/image (PERF-08).
+        source: '/images/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
     ]
   },
 }

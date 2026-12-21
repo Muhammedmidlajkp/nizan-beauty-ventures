@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { contact, hasHref, ui } from '@/lib/content'
 import { Reveal } from './motion'
 import { externalProps, NewTabHint } from './links'
@@ -93,6 +94,14 @@ export function Footer() {
               <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-ivory/70">{ui.hoursLabel}</span>
               {contact.studio.hours}
             </p>
+            <a
+              href={contact.studio.maps.href}
+              {...externalProps(contact.studio.maps.href)}
+              className="inline-flex min-h-11 items-center text-sm text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-gold"
+            >
+              {contact.studio.maps.label}
+              <NewTabHint href={contact.studio.maps.href} />
+            </a>
           </Column>
           <Column title={contact.bookings.title}>
             <Groups groups={contact.bookings.groups} />
@@ -121,7 +130,14 @@ export function Footer() {
       />
 
       <div className="shell mt-10 border-t border-ivory/15 py-8">
-        <p className="text-xs leading-relaxed text-ivory/75">{contact.legal}</p>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-relaxed text-ivory/75">
+            © {new Date().getFullYear()} {contact.legal}
+          </p>
+          <Link href="/privacy" className="inline-flex min-h-11 items-center text-xs text-ivory/75 underline decoration-ivory/30 underline-offset-4 hover:text-ivory">
+            {ui.privacyLink}
+          </Link>
+        </div>
       </div>
     </footer>
   )

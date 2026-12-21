@@ -71,6 +71,7 @@ export const ui = {
   stickyLabel: 'Quick contact',
   promiseLabel: 'Our promise',
   brandEnquiry: 'Enquire on WhatsApp',
+  privacyLink: 'Privacy',
   brandChipsLabel: 'Jump to a brand',
   bookShort: 'Book',
   techWindowUrl: 'nizantech.com',
@@ -89,7 +90,8 @@ export const navCta = { label: 'Book a consultation', href: site.bookingUrl }
 export const navWhatsapp = { label: 'Chat on WhatsApp', href: site.whatsappGeneralUrl }
 
 export const hero = {
-  eyebrow: 'Nizan Beauty Ventures',
+  // Says what the group is in one line (council verdict #8); the brand name is already in the logo
+  eyebrow: 'A family of six beauty, fashion & technology brands',
   // Non-breaking space keeps the dash on the same line as "weddings"
   headline: ['Beauty, artistry', 'and weddings\u00a0–', 'under one family.'],
   subheading:
@@ -173,7 +175,7 @@ export type Brand = {
 export const brandsIntro = {
   eyebrow: 'Six houses, one family',
   heading: 'Our brands',
-  body: 'Beauty, fashion and technology — six houses, each with its own craft, sharing one standard of care.',
+  body: 'Beauty, fashion and technology – six houses, each with its own craft, sharing one standard of care.',
 }
 
 export const brands: Brand[] = [
@@ -383,6 +385,11 @@ export const contact = {
     title: 'Studio',
     address: ['Tower 2, 3rd Floor, Hilite Business Park', 'Kozhikode (Calicut), Kerala, India'],
     hours: 'Mon – Sun, 9:00 AM – 7:00 PM IST',
+    // Google Maps search built from the address above (no pin or place ID invented)
+    maps: {
+      label: 'Open in Google Maps',
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Hilite Business Park, Kozhikode, Kerala, India')}`,
+    },
     // Structured data (same facts as above, machine-readable)
     schema: {
       streetAddress: 'Tower 2, 3rd Floor, Hilite Business Park',
@@ -426,15 +433,16 @@ export const contact = {
   social: {
     title: 'Social',
     links: [
-      { label: 'Instagram — @nizanmakeovers', href: 'https://www.instagram.com/nizanmakeovers/' },
-      { label: 'Instagram — @teamnmakeovers', href: 'https://www.instagram.com/teamnmakeovers/' },
-      { label: 'Instagram — @feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
-      { label: 'Facebook — /nizanmakeover', href: 'https://www.facebook.com/nizanmakeover' },
-      { label: 'YouTube — @nizanmakeovers', href: 'https://www.youtube.com/@nizanmakeovers' },
+      { label: 'Instagram – @nizanmakeovers', href: 'https://www.instagram.com/nizanmakeovers/' },
+      { label: 'Instagram – @teamnmakeovers', href: 'https://www.instagram.com/teamnmakeovers/' },
+      { label: 'Instagram – @feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
+      { label: 'Facebook – /nizanmakeover', href: 'https://www.facebook.com/nizanmakeover' },
+      { label: 'YouTube – @nizanmakeovers', href: 'https://www.youtube.com/@nizanmakeovers' },
     ],
   },
   legal:
-    '© 2026 Nizan Beauty Ventures. Nizan Makeovers · Team N Makeovers · Taarini · Zevaani The Couture · Nizan Tech · Wedeazy.',
+    // The © year is added by the footer at build time (F-60)
+    'Nizan Beauty Ventures. Nizan Makeovers · Team N Makeovers · Taarini · Zevaani The Couture · Nizan Tech · Wedeazy.',
 }
 
 export const notFound = {
@@ -449,4 +457,52 @@ export const errorPage = {
   heading: 'We could not load this page.',
   body: 'Please try again. If it keeps happening, message us on WhatsApp and we will help.',
   retry: 'Try again',
+}
+
+// NEEDS OWNER / LEGAL REVIEW before relying on it: a plain description of what this site does with
+// data, as built. No compliance claims. Update "updated" whenever the site's data handling changes.
+export const privacy = {
+  title: 'Privacy',
+  updated: '21 December 2026',
+  updatedIso: '2026-12-21',
+  intro:
+    'This page explains, in plain words, what happens to your information when you visit nbvglobal.com, the website of Nizan Beauty Ventures.',
+  sections: [
+    {
+      heading: 'No forms, no accounts',
+      body: [
+        'This website has no sign-up, no login and no contact form. It does not ask you to type in any personal details.',
+      ],
+    },
+    {
+      heading: 'When you contact us',
+      body: [
+        'The WhatsApp, phone, email and booking buttons open WhatsApp, your phone, your email app or the Team N Makeovers booking page. Whatever you send there goes to us through that service, under its own privacy terms, and we use it only to reply to your enquiry and arrange the service you ask about.',
+      ],
+    },
+    {
+      heading: 'Visitor statistics',
+      body: [
+        'We use Vercel Web Analytics to count page visits (for example, which pages are viewed and from which country). It does not use cookies and does not tell us who you are.',
+        'Like every website, the server that delivers these pages (hosted by Vercel) briefly processes technical data such as your IP address in order to send the page to your browser.',
+      ],
+    },
+    {
+      heading: 'Cookies',
+      body: ['This website does not set cookies.'],
+    },
+    {
+      heading: 'Links to other sites',
+      body: [
+        'Links to our brands, Instagram, Facebook, YouTube and other sites open pages we do not control. Their own privacy policies apply there.',
+      ],
+    },
+    {
+      heading: 'Questions',
+      body: ['For any question about this page or your information, write to us at the address below.'],
+    },
+  ],
+  // NEEDS OWNER APPROVAL: which address should receive privacy questions
+  contact: { label: 'inquiry@teamnmakeovers.com', href: 'mailto:inquiry@teamnmakeovers.com' },
+  back: 'Back to the home page',
 }

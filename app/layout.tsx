@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import { brands, contact, founder, hasHref, site } from '@/lib/content'
+import { brands, contact, founders, hasHref, site } from '@/lib/content'
 import { siteUrl } from '@/lib/site-url'
 import './globals.css'
 
@@ -76,10 +76,11 @@ const jsonLd = [
     name: site.name,
     alternateName: site.shortName,
     url: siteUrl,
-    founder: [
-      { '@type': 'Person', name: site.founderName },
-      { '@type': 'Person', ...founder.partner.schema },
-    ],
+    founder: founders.people.map((p) => ({
+      '@type': 'Person',
+      ...p.schema,
+      ...(p.instagram ? { sameAs: [p.instagram.href] } : {}),
+    })),
     sameAs: contact.social.links.filter(hasHref).map((l) => l.href),
     subOrganization: brands.map((b) => ({
       '@type': 'Organization',

@@ -70,7 +70,7 @@ export const ui = {
 export const nav: Link[] = [
   { label: 'About', href: '#about' },
   { label: 'Brands', href: '#brands' },
-  { label: 'Founder', href: '#founder' },
+  { label: 'Founders', href: '#founder' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -279,35 +279,59 @@ export const brands: Brand[] = [
   },
 ]
 
-export const founder = {
-  eyebrow: 'Meet the founder',
-  quote:
-    'My approach has always been simple – to bring out the most confident, beautiful version of every bride.',
-  attribution: '— Feeniya Nizan, Founder',
-  body: "Feeniya Nizan is an architect by training and a makeup artist by passion. She founded Nizan Makeovers in Calicut and grew it into one of Kerala's leading luxury bridal studios. With more than a decade in bridal makeup and hairstyling, she has styled brides across India, the UAE and Malaysia, works with celebrities, and teaches other artists through her masterclasses. Her architecture background shapes her work: an eye for structure, proportion and detail in every look.",
-  instagram: { label: '@feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
-  // REPLACE with brand photo
-  image: {
-    src: '/images/founder-feeniya.webp',
-    alt: 'Founder Feeniya Nizan in an olive-green satin dress and a beige headscarf, standing in a garden café',
-  },
-  // Co-founder card, shown after Feeniya's story. Only confirmed facts: fill in `title`, `bio`
-  // and `instagram` once they are approved, and the card shows them automatically.
-  partner: {
-    kicker: 'Co-founder',
-    name: 'Ar. Jasim Rasheed',
-    // Structured data (JSON-LD) form of the name
-    schema: { name: 'Jasim Rasheed', honorificPrefix: 'Ar.' },
-    title: undefined as string | undefined, // e.g. 'Co-founder & Director' once confirmed
-    bio: undefined as string | undefined, // 1–2 confirmed lines
-    instagram: undefined as { label: string; href: string } | undefined, // e.g. @jasimrasheed_jbr once confirmed
-    image: {
-      src: '/images/founder-jasim-cofounder.webp',
-      width: 400,
-      height: 500,
-      alt: 'Co-founder Ar. Jasim Rasheed, smiling, in a grey blazer',
+// "The founders" section: Feeniya first, the co-founder with an equal, mirrored profile.
+export type FounderProfile = {
+  role: string
+  name: string
+  quote: string
+  bio: string
+  instagram?: { label: string; href: string }
+  image: { src: string; width: number; height: number; alt: string; position?: string }
+  /** Structured data (JSON-LD) form of the name */
+  schema: { name: string; honorificPrefix?: string }
+  /** True while the text is placeholder copy that the owner will replace */
+  demo?: boolean
+}
+
+export const founders = {
+  eyebrow: 'The founders',
+  // Display line, built only from confirmed facts; `accent` is set in gold italic
+  display: { lead: 'Founded by Feeniya Nizan,', accent: 'with', tail: 'co-founder Ar. Jasim Rasheed.' },
+  instagramSuffix: 'on Instagram',
+  people: [
+    {
+      role: 'Founder',
+      name: 'Feeniya Nizan',
+      quote:
+        'My approach has always been simple – to bring out the most confident, beautiful version of every bride.',
+      bio: "Feeniya Nizan is an architect by training and a makeup artist by passion. She founded Nizan Makeovers in Calicut and grew it into one of Kerala's leading luxury bridal studios. With more than a decade in bridal makeup and hairstyling, she has styled brides across India, the UAE and Malaysia, works with celebrities, and teaches other artists through her masterclasses. Her architecture background shapes her work: an eye for structure, proportion and detail in every look.",
+      instagram: { label: '@feeniya_nizan_', href: 'https://www.instagram.com/feeniya_nizan_/' },
+      image: {
+        src: '/images/founder-feeniya.webp',
+        width: 1113,
+        height: 1385,
+        alt: 'Founder Feeniya Nizan in an olive-green satin dress and a beige headscarf, standing in a garden café',
+      },
+      schema: { name: 'Feeniya Nizan' },
     },
-  },
+    {
+      role: 'Co-founder',
+      name: 'Ar. Jasim Rasheed',
+      // ⚠️ DEMO TEXT: placeholder quote and bio, to be replaced by the owner before publishing.
+      demo: true,
+      quote: 'Behind every beautiful wedding morning is careful planning, quiet precision and a team that thinks of everything.',
+      bio: "Ar. Jasim Rasheed is the co-founder of Nizan Beauty Ventures. Alongside Feeniya, he leads the group's business, operations and technology – building the studios, systems and teams that let every brand deliver the same calm, personal care to each bride.",
+      instagram: { label: '@jasimrasheed_jbr', href: 'https://www.instagram.com/jasimrasheed_jbr/' },
+      image: {
+        src: '/images/founder-jasim.webp',
+        width: 664,
+        height: 830,
+        alt: 'Co-founder Ar. Jasim Rasheed, smiling, in a grey blazer',
+        position: '55% 30%',
+      },
+      schema: { name: 'Jasim Rasheed', honorificPrefix: 'Ar.' },
+    },
+  ] satisfies FounderProfile[],
 }
 
 export const why = {

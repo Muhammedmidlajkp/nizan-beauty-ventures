@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
+/* Short screens: landscape phones and 200% zoom on laptops */
+@custom-variant short (@media (max-height: 30rem));
 
 :root {
   /* Brand palette */
@@ -50,6 +52,9 @@
 
   /* Design tokens */
   --header-h: 5rem;
+  /* Hero headline: width-led, but capped by viewport height so short screens keep the CTAs in view.
+     Phones cap lower (6.6svh) so the text block stays below the bride's face. */
+  --hero-size: clamp(2.5rem, min(1.2rem + 6.4vw, 6.6svh), 3.5rem);
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-ui: 300ms;
   --dur-slow: 500ms;
@@ -58,6 +63,13 @@
 @media (width >= 48rem) {
   :root {
     --header-h: 6rem;
+    --hero-size: clamp(2.5rem, min(1.2rem + 6.4vw, 11svh), 7.5rem);
+  }
+}
+
+@media (max-height: 30rem) {
+  :root {
+    --hero-size: clamp(2.25rem, min(1.2rem + 6.4vw, 9svh), 3.5rem);
   }
 }
 
@@ -100,6 +112,14 @@
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-bar: 0 -8px 30px -12px rgb(18 18 18 / 0.35);
 
+  --text-hero: var(--hero-size);
+  --text-hero--line-height: 0.95;
+
+  /* Hero intro: pure CSS so it runs from first paint, with or without hydration */
+  --animate-line-up: line-up 0.9s var(--ease-brand) both;
+  --animate-rise: rise 0.8s var(--ease-brand) both;
+  --animate-settle: settle 2s var(--ease-brand) both;
+
   --animate-marquee: marquee 48s linear infinite;
   --animate-scroll-line: scroll-line 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   --animate-spin-slow: spin 60s linear infinite;
@@ -111,6 +131,25 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
   }
 }
 
@@ -253,6 +292,9 @@ html.lenis body {
   }
   .animate-marquee,
   .animate-scroll-line,
+  .animate-line-up,
+  .animate-rise,
+  .animate-settle,
   .animate-spin-slow {
     animation: none !important;
   }

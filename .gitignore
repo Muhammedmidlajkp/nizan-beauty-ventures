@@ -31,3 +31,6 @@ next-env.d.ts
 # UX audit artefacts (screenshots are large; report + lighthouse JSON are kept)
 .ux/screenshots/
 .ux/lighthouse/*/*.html
+
+# font subsetting tool (scripts/subset-fonts.py)
+.venv-fonts/

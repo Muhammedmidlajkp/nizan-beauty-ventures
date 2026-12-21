@@ -79,9 +79,13 @@ export const navWhatsapp = { label: 'Chat on WhatsApp', href: site.whatsappUrl }
 
 export const hero = {
   eyebrow: 'Nizan Beauty Ventures',
-  headline: ['Beauty, artistry', 'and weddings –', 'under one family.'],
+  // Non-breaking space keeps the dash on the same line as "weddings"
+  headline: ['Beauty, artistry', 'and weddings\u00a0–', 'under one family.'],
   subheading:
     "Bridal makeup, couture sarees, Indo-Western fashion, an AI wedding planner and digital technology – Nizan Beauty Ventures brings six brands together under one family, grown from celebrity bridal artist Feeniya Nizan's studio in Calicut.",
+  // NEEDS OWNER APPROVAL: shorter subheading for phones (< 640px), trimmed from the full sentence above
+  subheadingShort:
+    'Bridal makeup, couture sarees, Indo-Western fashion, an AI wedding planner and digital technology – six brands under one family.',
   primary: { label: 'Book a consultation', href: site.bookingUrl },
   secondary: { label: 'Chat on WhatsApp', href: site.whatsappUrl },
   tertiary: { label: 'Explore our brands', href: '#brands' },

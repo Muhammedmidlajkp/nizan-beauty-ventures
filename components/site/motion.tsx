@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
+import { useEffect, useRef, useSyncExternalStore, type ElementType, type ReactNode } from 'react'
 import { animate, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import * as m from 'framer-motion/m'
 import { cn } from '@/lib/utils'
@@ -11,7 +11,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 24,
+  y = 14,
 }: {
   children: ReactNode
   className?: string
@@ -24,7 +24,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      transition={{ duration: 0.5, ease: EASE, delay }}
     >
       {children}
     </m.div>
@@ -110,6 +110,17 @@ export function ImageReveal({ children, className }: { children: ReactNode; clas
   )
 }
 
+// Parallax only with a fine pointer (mouse/trackpad): on touch screens scroll-linked motion
+// competes with the finger and costs frames on mid-range phones (D3 motion reduction).
+const FINE = '(pointer: fine)'
+const subscribeFine = (cb: () => void) => {
+  const mq = window.matchMedia(FINE)
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
+const useFinePointer = () =>
+  useSyncExternalStore(subscribeFine, () => window.matchMedia(FINE).matches, () => false)
+
 export function Parallax({
   children,
   amount = 8,
@@ -120,7 +131,8 @@ export function Parallax({
   className?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
+  const fine = useFinePointer()
+  const reduce = useReducedMotion() || !fine
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [`-${amount}%`, `${amount}%`])
 

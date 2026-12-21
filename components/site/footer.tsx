@@ -134,7 +134,7 @@ export function Footer() {
           <p className="text-xs leading-relaxed text-ivory/75">
             © {new Date().getFullYear()} {contact.legal}
           </p>
-          <Link href="/privacy" className="inline-flex min-h-11 items-center text-xs text-ivory/75 underline decoration-ivory/30 underline-offset-4 hover:text-ivory">
+          <Link href="/privacy" className="inline-flex min-h-11 min-w-11 items-center text-xs text-ivory/75 underline decoration-ivory/30 underline-offset-4 hover:text-ivory">
             {ui.privacyLink}
           </Link>
         </div>

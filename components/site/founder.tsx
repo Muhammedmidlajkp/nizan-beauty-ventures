@@ -10,12 +10,12 @@ function Profile({ person, index, reverse }: { person: FounderProfile; index: nu
   const headingId = `founder-${index}-name`
   return (
     // Phones/tablets: role + name first, then the portrait, then the words (UX-13).
-    // Desktop: portrait on one side spanning both rows; name above, words below on the other side.
+    // Desktop: portrait on one side; name and words on the other, centred against it (1fr rows above and below).
     <article
       aria-labelledby={headingId}
-      className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-0"
+      className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-8 lg:gap-y-0"
     >
-      <div className={cn('lg:col-span-6 lg:row-start-1 lg:self-end', reverse ? 'lg:col-start-1' : 'lg:col-start-7')}>
+      <div className={cn('lg:col-span-6 lg:row-start-2', reverse ? 'lg:col-start-1' : 'lg:col-start-7')}>
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">{person.role}</p>
           <h3
@@ -27,7 +27,7 @@ function Profile({ person, index, reverse }: { person: FounderProfile; index: nu
         </Reveal>
       </div>
 
-      <div className={cn('max-lg:max-w-md lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:self-center', reverse && 'lg:col-start-8')}>
+      <div className={cn('max-lg:max-w-md lg:col-span-5 lg:row-span-4 lg:row-start-1 lg:self-center', reverse && 'lg:col-start-8')}>
         <div className="relative">
           <ImageReveal className="aspect-[4/5] w-full rounded-(--radius-brand) bg-ink/20">
             <Parallax amount={6}>
@@ -46,7 +46,7 @@ function Profile({ person, index, reverse }: { person: FounderProfile; index: nu
         </div>
       </div>
 
-      <div className={cn('flex flex-col lg:col-span-6 lg:row-start-2 lg:self-start', reverse ? 'lg:col-start-1' : 'lg:col-start-7')}>
+      <div className={cn('flex flex-col lg:col-span-6 lg:row-start-3', reverse ? 'lg:col-start-1' : 'lg:col-start-7')}>
         {/* Placeholder copy (demo: true in content.ts) is never shown: only confirmed facts go live */}
         {!person.demo && (
           <>

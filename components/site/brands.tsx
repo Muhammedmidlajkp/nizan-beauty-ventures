@@ -145,13 +145,14 @@ function BrandChips({ active, tone }: { active: number; tone: Brand['tone'] }) {
     const chip = list?.children[active] as HTMLElement | undefined
     if (!list || !chip) return
     const left = chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2
-    list.scrollTo({ left, behavior: 'smooth' })
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' })
   }, [active])
 
   return (
     <nav
       aria-label={ui.brandChipsLabel}
-      className="sticky top-(--header-h) z-20 -mx-6 border-b border-border px-6 py-2 transition-colors duration-1000 ease-out md:-mx-10 md:px-10 lg:-mx-16 lg:px-16 xl:hidden short:static"
+      className="sticky top-(--header-h) z-20 shell-bleed border-b border-border py-2 transition-colors duration-1000 ease-out xl:hidden short:static"
       style={{ backgroundColor: `var(--tone-${tone})` }}
     >
       <ul ref={listRef} className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -73,7 +73,6 @@ export const ui = {
   brandEnquiry: 'Enquire on WhatsApp',
   privacyLink: 'Privacy',
   brandChipsLabel: 'Jump to a brand',
-  bookShort: 'Book',
   techWindowUrl: 'nizantech.com',
   techWindowLabel: "Products we've built",
 }

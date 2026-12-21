@@ -29,12 +29,13 @@ export function Why() {
           <Reveal className="md:col-span-1">
             <p className="eyebrow">{why.presence.label}</p>
           </Reveal>
-          <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-8 md:col-span-4 md:grid-cols-[repeat(4,minmax(0,1fr))]">
+          {/* Four places side by side only from xl; below that two per row, so long names keep whole words */}
+          <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-6 gap-y-8 md:col-span-4 xl:grid-cols-[repeat(4,minmax(0,1fr))] xl:gap-8">
             {why.presence.places.map((place, i) => (
               <li key={place.name}>
                 <Reveal delay={i * 0.08} className="flex flex-col gap-2">
-                  <span className="flex items-center gap-3 font-serif text-2xl">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />
+                  <span className="flex items-center gap-3 font-serif text-[clamp(1.25rem,6vw,1.5rem)]">
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-gold" />
                     {place.name}
                   </span>
                   <span className="pl-[1.125rem] text-xs uppercase tracking-[0.18em] text-muted-foreground">{place.coords}</span>

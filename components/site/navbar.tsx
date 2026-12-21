@@ -177,7 +177,7 @@ export function Navbar() {
             aria-modal="true"
             aria-label={ui.menuDialogLabel}
             data-lenis-prevent
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background pt-28 text-foreground lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background pt-[calc(var(--header-h)+1.5rem)] text-foreground lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -191,7 +191,7 @@ export function Navbar() {
                       href={item.href}
                       onClick={close}
                       aria-current={active === item.href.slice(1) ? 'location' : undefined}
-                      className="flex items-baseline justify-between py-5 font-serif text-5xl font-light transition-colors hover:text-gold-deep"
+                      className="flex items-baseline justify-between py-[clamp(0.75rem,2.4svh,1.25rem)] font-serif text-[clamp(2.25rem,6svh,3rem)] leading-none font-light transition-colors hover:text-gold-deep"
                       initial={{ y: '100%' }}
                       animate={{ y: '0%' }}
                       transition={{ duration: 0.6, ease: EASE, delay: 0.05 + i * 0.06 }}
@@ -205,7 +205,7 @@ export function Navbar() {
                 ))}
               </ul>
             </nav>
-            <div className="shell flex flex-col gap-4 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+            <div className="shell flex flex-col gap-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {contact.studio.address.join(', ')}
                 <br />

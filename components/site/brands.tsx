@@ -159,7 +159,7 @@ export function Brands() {
                     href={`#${b.slug}`}
                     aria-current={active === i ? 'true' : undefined}
                     className={cn(
-                      'group flex items-center gap-3 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-500',
+                      'group flex min-h-11 items-center gap-3 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-500',
                       active === i ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >

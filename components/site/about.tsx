@@ -27,7 +27,7 @@ export function About() {
                   <span className="font-serif text-lg text-gold-deep">{pillar.index}</span>
                   <span aria-hidden="true" className="h-px w-10 bg-gold" />
                 </div>
-                <h3 className="font-serif text-4xl font-light md:text-5xl">{pillar.title}</h3>
+                <h3 className="font-serif text-4xl font-light md:text-[clamp(2rem,4.2vw,3rem)]">{pillar.title}</h3>
                 <ul className="mt-auto flex flex-col">
                   {pillar.brands.map((b) => (
                     <li

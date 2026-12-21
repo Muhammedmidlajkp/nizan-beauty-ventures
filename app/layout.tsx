@@ -76,6 +76,15 @@ const jsonLd = [
     name: site.name,
     alternateName: site.shortName,
     url: siteUrl,
+    logo: `${siteUrl}/icon-512.png`,
+    // The group's enquiry line (the WhatsApp number used across the site)
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: `+${site.whatsappNumber}`,
+      areaServed: 'IN',
+      availableLanguage: ['en'],
+    },
     founder: founders.people.map((p) => ({
       '@type': 'Person',
       ...p.schema,
@@ -92,12 +101,13 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'BeautySalon',
+    '@id': `${siteUrl}/#nizan-makeovers`,
     name: 'Nizan Makeovers',
     parentOrganization: { '@id': `${siteUrl}/#organization` },
     url: brands[0].cta?.href,
     image: `${siteUrl}/og-image`,
+    // Nizan Makeovers' own number only (the email belongs to Team N, so it is not listed here)
     telephone: s.telephone,
-    email: s.email,
     address: {
       '@type': 'PostalAddress',
       streetAddress: s.streetAddress,

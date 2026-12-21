@@ -103,7 +103,7 @@ function BrandBlock({ brand, index, reverse, onActive }: { brand: Brand; index: 
               <p className="eyebrow">{ui.promiseLabel}</p>
               <ul className="mt-4 flex flex-col">
                 {brand.promise.map((p) => (
-                  <li key={p} className="flex gap-3 border-t border-foreground/10 py-3 text-sm leading-relaxed">
+                  <li key={p} className="flex gap-3 border-t border-foreground/10 py-3 text-sm leading-relaxed max-md:text-base">
                     <Check aria-hidden="true" strokeWidth={1.25} className="mt-0.5 size-4 shrink-0 text-gold-deep" />
                     {p}
                   </li>

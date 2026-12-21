@@ -19,7 +19,7 @@ export function Why() {
               >
                 <span className="font-serif text-lg text-gold-deep">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="font-serif text-3xl font-light lg:text-4xl">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{item.text}</p>
+                <p className="text-base leading-relaxed text-muted-foreground">{item.text}</p>
               </Reveal>
             </li>
           ))}

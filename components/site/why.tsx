@@ -8,10 +8,15 @@ export function Why() {
       <div className="shell">
         <SectionHeading id="why-heading" eyebrow={why.eyebrow} lines={why.heading} className="max-w-4xl" />
 
-        <ol className="mt-16 grid border-t border-border md:mt-24 md:grid-cols-[repeat(5,minmax(0,1fr))]">
+        {/* Five columns only once each one is wide enough for its title and text (xl).
+            Tablets and small laptops: one full-width row per item (number · title · text). */}
+        <ol className="mt-16 grid border-t border-border md:mt-24 xl:grid-cols-[repeat(5,minmax(0,1fr))]">
           {why.items.map((item, i) => (
-            <li key={item.title} className="border-b border-border md:border-b-0 md:border-l md:first:border-l-0">
-              <Reveal delay={i * 0.08} className="flex flex-col gap-4 py-8 md:gap-6 md:px-6 md:py-12 lg:px-8">
+            <li key={item.title} className="border-b border-border xl:border-b-0 xl:border-l xl:first:border-l-0">
+              <Reveal
+                delay={i * 0.08}
+                className="flex flex-col gap-4 py-8 md:grid md:grid-cols-[3rem_minmax(0,2fr)_minmax(0,3fr)] md:items-baseline md:gap-8 md:py-10 xl:flex xl:gap-6 xl:px-8 xl:py-12"
+              >
                 <span className="font-serif text-lg text-gold-deep">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="font-serif text-3xl font-light lg:text-4xl">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{item.text}</p>

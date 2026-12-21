@@ -191,7 +191,7 @@ export function Brands() {
               id="brands-heading"
               eyebrow={brandsIntro.eyebrow}
               lines={[brandsIntro.heading]}
-              className="text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.9] tracking-[-0.03em]"
+              className="leading-[0.9] tracking-[-0.03em]"
             />
           </div>
           <Reveal delay={0.1}>

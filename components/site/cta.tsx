@@ -23,7 +23,7 @@ export function CallToAction() {
           id="cta-heading"
           as="h2"
           lines={cta.heading}
-          className="mt-6 font-serif text-[clamp(2.9rem,8vw,7.5rem)] font-light leading-[0.95] tracking-[-0.02em]"
+          className="mt-6 font-serif text-[clamp(2.75rem,6vw,5.75rem)] font-light leading-[0.95] tracking-[-0.02em]"
         />
         <Reveal delay={0.2}>
           <p className="mx-auto mt-8 max-w-lg text-base leading-relaxed text-ivory/85 md:text-lg text-pretty">{cta.body}</p>

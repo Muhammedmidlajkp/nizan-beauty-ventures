@@ -114,10 +114,11 @@ export function Footer() {
 
       <p
         aria-hidden="true"
-        className="mt-20 select-none text-center font-serif text-[27vw] font-light leading-[0.8] tracking-[-0.02em] [--outline:color-mix(in_oklab,var(--ivory)_30%,transparent)] text-outline md:mt-28"
-      >
-        NIZAN
-      </p>
+        data-word="NIZAN"
+        // Pure decoration, drawn as generated content: a solid low-contrast fill (a text stroke drew
+        // the font's inner contours, F-51) that is not text for assistive tech or contrast checks
+        className="mt-20 select-none text-center font-serif text-[27vw] font-light leading-[0.8] tracking-[-0.02em] text-ivory/[0.07] before:content-[attr(data-word)] md:mt-28"
+      />
 
       <div className="shell mt-10 border-t border-ivory/15 py-8">
         <p className="text-xs leading-relaxed text-ivory/75">{contact.legal}</p>

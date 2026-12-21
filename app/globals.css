@@ -35,7 +35,7 @@
   --secondary: var(--stone);
   --secondary-foreground: var(--ink);
   --muted: var(--stone);
-  --muted-foreground: color-mix(in oklab, var(--ink) 70%, var(--ivory));
+  --muted-foreground: color-mix(in oklab, var(--ink) 78%, var(--ivory));
   --accent: var(--gold);
   --accent-foreground: var(--ink);
   --destructive: var(--maroon);

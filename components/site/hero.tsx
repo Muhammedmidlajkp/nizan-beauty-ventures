@@ -22,7 +22,7 @@ const useParallax = () =>
 // Phones: two equal buttons side by side (same pattern as the sticky contact bar), labels may wrap.
 // From `sm`: one row, labels on a single line, wrapping the row instead of the text.
 const button =
-  'whitespace-nowrap max-sm:min-w-0 max-sm:whitespace-normal max-sm:px-3 max-sm:py-2 max-sm:text-center max-sm:text-[0.7rem] max-sm:leading-tight max-sm:tracking-[0.1em]'
+  'whitespace-nowrap max-sm:min-w-0 max-sm:whitespace-normal max-sm:px-3 max-sm:py-2 max-sm:text-center max-sm:text-xs max-sm:leading-tight max-sm:tracking-[0.06em]'
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -104,7 +104,7 @@ export function Hero() {
         aria-hidden="true"
         className="absolute bottom-8 right-6 hidden flex-col items-center gap-3 md:right-10 lg:right-16 md:[@media(min-height:44rem)]:flex"
       >
-        <span className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-ivory/70 [writing-mode:vertical-rl]">
+        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-ivory/70 [writing-mode:vertical-rl]">
           {ui.scroll}
         </span>
         <span className="relative h-16 w-px overflow-hidden bg-ivory/20">

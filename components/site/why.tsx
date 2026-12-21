@@ -34,7 +34,7 @@ export function Why() {
             {why.presence.places.map((place, i) => (
               <li key={place.name}>
                 <Reveal delay={i * 0.08} className="flex flex-col gap-2">
-                  <span className="flex items-center gap-3 font-serif text-[clamp(1.25rem,6vw,1.5rem)]">
+                  <span className="flex items-center gap-3 font-serif text-[clamp(1.25rem,6vw,1.5rem)] leading-[calc(2/1.5)]">
                     <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-gold" />
                     {place.name}
                   </span>

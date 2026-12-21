@@ -296,7 +296,7 @@ export type FounderProfile = {
 export const founders = {
   eyebrow: 'The founders',
   // Display line, built only from confirmed facts; `accent` is set in gold italic
-  display: { lead: 'Founded by Feeniya Nizan,', accent: 'with', tail: 'co-founder Ar. Jasim Rasheed.' },
+  display: { lead: 'Founded by Feeniya Nizan,', accent: 'with', tail: 'co-founder Jasim Rasheed.' },
   instagramSuffix: 'on Instagram',
   people: [
     {
@@ -316,20 +316,20 @@ export const founders = {
     },
     {
       role: 'Co-founder',
-      name: 'Ar. Jasim Rasheed',
+      name: 'Jasim Rasheed',
       // ⚠️ DEMO TEXT: placeholder quote and bio, to be replaced by the owner before publishing.
       demo: true,
       quote: 'Behind every beautiful wedding morning is careful planning, quiet precision and a team that thinks of everything.',
-      bio: "Ar. Jasim Rasheed is the co-founder of Nizan Beauty Ventures. Alongside Feeniya, he leads the group's business, operations and technology – building the studios, systems and teams that let every brand deliver the same calm, personal care to each bride.",
+      bio: "Jasim Rasheed is the co-founder of Nizan Beauty Ventures. Alongside Feeniya, he leads the group's business, operations and technology – building the studios, systems and teams that let every brand deliver the same calm, personal care to each bride.",
       instagram: { label: '@jasimrasheed_jbr', href: 'https://www.instagram.com/jasimrasheed_jbr/' },
       image: {
         src: '/images/founder-jasim.webp',
         width: 664,
         height: 830,
-        alt: 'Co-founder Ar. Jasim Rasheed, smiling, in a grey blazer',
+        alt: 'Co-founder Jasim Rasheed, smiling, in a grey blazer',
         position: '55% 30%',
       },
-      schema: { name: 'Jasim Rasheed', honorificPrefix: 'Ar.' },
+      schema: { name: 'Jasim Rasheed' },
     },
   ] satisfies FounderProfile[],
 }
